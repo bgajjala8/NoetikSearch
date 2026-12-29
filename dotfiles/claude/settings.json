@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/Users/bgajjala/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "theme": "dark-ansi",
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/code/dotfiles/claude/mods/spell-fix:~/code/dotfiles/claude/mods/solarized-rows"
+  }
+}

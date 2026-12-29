@@ -1,0 +1,29 @@
+# Look copied from craftzdog/dotfiles (dot_config/ghostty/config), 2026-12-29.
+# Previous config: config.ghostty.bak-20261229-111202 (PaperColor Light).
+
+# Theme and colors (his "Solarized Dark - Vivid", in ~/.config/ghostty/themes)
+theme = "Solarized Dark - Vivid"
+
+# Font
+font-family = "PlemolJP Console NF"
+
+# Window
+background-opacity = 0.8
+background-blur-radius = 20
+window-padding-x = 8
+window-padding-y = 8
+
+# Cursor
+cursor-style = block
+cursor-style-blink = true
+
+# Kept from my config: readability (astigmatism)
+font-size = 15
+font-thicken = true
+adjust-cell-height = 15%
+
+# Kept from my config: shell and keys (zsh, Option as Alt for word jumps)
+shell-integration = zsh
+macos-option-as-alt = left
+keybind = alt+left=unbind
+keybind = alt+right=unbind
