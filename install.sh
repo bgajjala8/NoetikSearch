@@ -21,7 +21,9 @@ link() {  # link <source in repo> <target>
     --dry)   echo "would   $dst -> $src"; return ;;
   esac
   mkdir -p "$(dirname "$dst")"
-  if [ -e "$dst" ] || [ -L "$dst" ]; then
+  if [ -L "$dst" ]; then
+    rm "$dst"            # an old link (e.g. the repo moved): replace it, keep any real .bak
+  elif [ -e "$dst" ]; then
     rm -rf "$dst.bak"
     mv "$dst" "$dst.bak"
     echo "backup  $dst.bak"

@@ -28,4 +28,4 @@ A mistake may happen once. The fix makes the second time impossible.
 
 - Prefer code over words. A prompt can be ignored; a failing check can't.
 - One mistake, one fix, one commit.
-- If the fix belongs in every repo, put it in NoetikSearch instead and say so.
+- If the fix belongs in every repo, put it in noetik instead and say so.

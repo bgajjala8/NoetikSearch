@@ -11,7 +11,7 @@ I have ADHD and dyslexia.
 
 ## Project flow
 1. RFC first (HashiCorp style: problem, goals, non-goals, design, alternatives). No code before I approve the RFC.
-   - Write RFCs with `/rfc`: a Markdown PR adding `docs/rfc-NNN/README.md` to the project repo. RFCs about my own workflow or factory go in `~/code/NoetikSearch`.
+   - Write RFCs with `/rfc`: a Markdown PR adding `docs/rfc-NNN/README.md` to the project repo. RFCs about my own workflow or factory go in `~/code/noetik`.
    - I review by commenting on lines in the PR, or by telling you in chat. You push the fix and reply in each thread.
    - Merging the RFC PR means approved. Only I merge it.
 2. Diagrams: Mermaid blocks inside the RFC, so GitHub draws them.
@@ -36,6 +36,6 @@ I have ADHD and dyslexia.
 - Follow the repo's own CLAUDE.md and conventions first.
 
 ## My setup
-- macOS, Ghostty + herdr, zsh (config in `~/code/NoetikSearch/dotfiles`), VS Code with Vim keys.
+- macOS, Ghostty + herdr, zsh (config in `~/code/noetik/dotfiles`), VS Code with Vim keys.
 - Repos live in `~/code`. Diffs: delta, lazygit.
 - Dark theme (Solarized Dark - Vivid, PlemolJP Nerd Font). I have astigmatism: prefer readable, higher-contrast output.

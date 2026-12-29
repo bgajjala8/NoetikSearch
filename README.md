@@ -1,4 +1,4 @@
-# NoetikSearch
+# noetik
 
 My second brain: how I work, the AI factory that works with me, and my machine setup.
 One repo, linked into place, so nothing drifts.
