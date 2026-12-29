@@ -21,4 +21,4 @@ name=$(basename "$dir"); [ "$dir" = "$HOME/code" ] && name="all repos"
 
 chitti=$(herdr tab create --workspace "$ws" --cwd "$dir" --label "Mission Control" --focus | jq -r '.result.root_pane.pane_id')
 herdr pane rename "$chitti" chitti >/dev/null
-herdr pane run "$chitti" "claude --agent chitti -n 'Chitti · $name' --remote-control 'Chitti · $name'" >/dev/null
+herdr pane run "$chitti" "claude --agent chitti -n '$name · Chitti' --remote-control '$name · Chitti'" >/dev/null
