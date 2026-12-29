@@ -75,5 +75,5 @@ Then fill in the blanks in `AGENTS.md`.
 For thoughts that aren't a project. Nila talks them through and saves notes to
 my private `brain` repo.
 
-1. Press `ctrl+backtick` in any app.
+1. Press `ctrl+⌥+N` in any app.
 2. Type `nila`.

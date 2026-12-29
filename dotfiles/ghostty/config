@@ -28,5 +28,6 @@ macos-option-as-alt = left
 keybind = alt+left=unbind
 keybind = alt+right=unbind
 
-# ctrl+` from any app: drop-down terminal, then type `nila` to think out loud
-keybind = global:ctrl+grave_accent=toggle_quick_terminal
+# ctrl+option+n from any app: drop-down terminal, then type `nila` to think out loud
+# (not ctrl+`, which VS Code uses for its terminal)
+keybind = global:ctrl+alt+n=toggle_quick_terminal
