@@ -35,33 +35,3 @@ _fzf_processes_widget() {
   LBUFFER+="${(j: :)pids}"
   zle reset-prompt
 }
-
-# claude: give every session a readable name, in the terminal and the Claude app.
-#   claude --agent nila     → 🌙 Nila
-#   claude --agent chitti   → <repo> · Chitti   (all repos · Chitti in ~/code)
-#   claude --agent sana     → <repo> · Sana
-#   claude                  → <repo or folder>
-# Leaves it alone if you name it yourself (-n), use -p, or run a subcommand.
-claude() {
-  local a agent="" i
-  [[ $# -gt 0 && $1 != -* ]] && { command claude "$@"; return; }
-  for a in "$@"; do
-    case $a in -n|--name|--name=*|-p|--print|--remote-control|--remote-control=*) command claude "$@"; return ;; esac
-  done
-  for (( i = 1; i <= $#; i++ )); do
-    [[ ${@[i]} == --agent ]] && agent=${@[i+1]}
-    [[ ${@[i]} == --agent=* ]] && agent=${@[i]#--agent=}
-  done
-  local top repo name
-  top=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
-  repo=${top:t}
-  [[ $top == $HOME/code ]] && repo="all repos"
-  case $agent in
-    nila)   name="🌙 Nila" ;;
-    chitti) name="$repo · Chitti" ;;
-    sana)   name="$repo · Sana" ;;
-    "")     name=$repo ;;
-    *)      name="$repo · $agent" ;;
-  esac
-  command claude -n "$name" --remote-control "$name" "$@"
-}
