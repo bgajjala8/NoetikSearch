@@ -1,7 +1,7 @@
 #!/bin/sh
 # Bound to ctrl+b f in config.toml. Opens a workspace for the focused pane's repo:
 #   left:  "design" Claude (you + /rfc), and under it Glow listing every RFC in docs/, if the repo has any
-#   right: "factory" Claude (ticket agents)
+#   right: "factory": your lead engineer (claude --agent lead), which runs the ticket agents
 set -eu
 PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 
@@ -21,6 +21,6 @@ if ls "$dir"/docs/rfc-*/README.md >/dev/null 2>&1; then
 fi
 
 herdr pane run "$left" claude >/dev/null
-herdr pane run "$right" claude >/dev/null
+herdr pane run "$right" "claude --agent lead" >/dev/null
 herdr pane focus --pane "$right" --direction left >/dev/null 2>&1 || true
 [ -n "${doc:-}" ] && herdr pane focus --pane "$doc" --direction up >/dev/null 2>&1 || true

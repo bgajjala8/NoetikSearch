@@ -40,7 +40,7 @@ Uses Ghostty's own palette and background (`theme = "terminal"`). Every key star
 
 | Key | Does |
 | --- | --- |
-| `f` | Factory layout for the current repo: design + RFC list (left), factory (right) |
+| `f` | Factory layout for the current repo: design + RFC list (left), your lead (right) |
 | `d` | Pop up the current repo's RFCs in Glow. `q` closes it |
 | `h` `j` `k` `l` | Move between panes |
 | `v` / `-` | Split side by side / top and bottom |

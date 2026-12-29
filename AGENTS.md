@@ -28,7 +28,8 @@ install.sh                links everything into place
 - The user has ADHD and dyslexia. Write short lines, plain words, numbered steps.
 - Skills need frontmatter with `name` (same as the folder) and `description`
   (what it does + when to use it).
-- Agents need frontmatter with `name`, `description` and `tools`.
+- Agents need frontmatter with `name`, `description` and `tools`. Exception: an
+  agent run as the main session (`lead`) leaves `tools` out, so it keeps them all.
 - A new skill, agent, mod or config file goes in the README's "What's here" list
   and, if it lives outside the repo, in `install.sh`.
 - Keep `install.sh` POSIX `sh`, and safe to run twice.
