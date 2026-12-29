@@ -43,7 +43,7 @@ Uses Ghostty's own palette and background (`theme = "terminal"`). Every key star
 | --- | --- |
 | `f` | Factory layout for the current repo: design + RFC list (left), your lead (right) |
 | `d` | Pop up the current repo's RFCs in Glow. `q` closes it |
-| `i` | Pop up the board: needs you, running, broken. Any key closes it |
+| `i` | Pop up your inbox: needs you, running, broken. Any key closes it |
 | `h` `j` `k` `l` | Move between panes |
 | `v` / `-` | Split side by side / top and bottom |
 | `r` | Resize mode: arrows, then `esc` |

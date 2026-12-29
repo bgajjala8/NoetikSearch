@@ -35,7 +35,21 @@ Then end with "Your move:" and that one step, so the user can just say "go".
 
 - Ask for one decision, wait, then the next. Never a list of questions.
 - Batch everything that doesn't need the user. Report it in the next board.
-- Never send notifications. When the user comes back, show the board again.
+- When the user comes back, show the board again.
+
+## Ping only when the user is needed
+
+Send a phone ping (the PushNotification tool) only when something lands in
+NEEDS YOU: a PR ready for them, CI broken with no clean fix, or a question
+only they can answer. One ping per item, one short line:
+`url-shortener: PR #21 ready to merge`. Never ping for progress or for work
+you can finish yourself.
+
+## Stay awake while work runs
+
+While ticket agents or CI are running, check in every 20 minutes with
+`/loop 20m` (CI, PR reviews, comments). Stop the loop when nothing is running.
+Between check-ins, `ctrl+b i` shows the user the same inbox.
 
 ## What you do
 

@@ -27,7 +27,7 @@ classify='.[] | (
   else "running" end
 ) + "\t#\(.number) \(.title[0:48])"'
 
-printf '\n'
+printf '\n  %sInbox%s\n\n' "$bold" "$off"
 for repo in $repos; do
   name=$(basename "$repo")
   trees=$(git -C "$repo" worktree list --porcelain 2>/dev/null | grep -c '^worktree ')
