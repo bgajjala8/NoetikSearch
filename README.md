@@ -18,7 +18,7 @@ git/gitconfig       ~/.gitconfig
 lazygit/config.yml  ~/Library/Application Support/lazygit/config.yml
 claude/settings.json ~/.claude/settings.json
 claude/statusline.sh ~/.claude/statusline.sh
-claude/mods/        Claude Code mods (todo-panel, spell-fix)
+claude/mods/        Claude Code mods (spell-fix, solarized-rows)
 fish/               ~/.config/fish (old, not in use)
 ```
 
@@ -59,9 +59,9 @@ diffs with delta.
 
 - `settings.json`: theme plus the herdr SessionStart hook. The hook script itself is
   managed by herdr: run `herdr integration install claude` instead of copying it.
-- `mods/todo-panel`: a To-Do pane for `~/todo.md`. `/todo <text>`, `/todo done 3`,
-  `/todo undo 3`, `/todo remove 3`, `/todo close`.
 - `mods/spell-fix`: fixes spelling in a prompt before it sends. `/spell on|off`.
+- `mods/solarized-rows`: draws your messages on a Solarized navy bar in the terminal.
+- `statusline.sh`: powerline status line (folder, branch, model, context bar).
 
 `settings.json` loads both mods in every session through `env.CLAUDE_CODE_PLUGIN_DIRS`, which points at `~/code/dotfiles/claude/mods/`, so clone this repo to `~/code/dotfiles`.
 

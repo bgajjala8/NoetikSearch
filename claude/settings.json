@@ -13,8 +13,8 @@
       }
     ]
   },
-  "theme": "dark",
+  "theme": "dark-ansi",
   "env": {
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/code/dotfiles/claude/mods/todo-panel:~/code/dotfiles/claude/mods/spell-fix"
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/code/dotfiles/claude/mods/spell-fix:~/code/dotfiles/claude/mods/solarized-rows"
   }
 }
