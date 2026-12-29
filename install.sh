@@ -55,7 +55,7 @@ for file in "$d"/ghostty/themes/*; do
 done
 
 # --- herdr (files only: its folder also holds sockets and logs) ---
-for file in config.toml factory.sh rfc.sh board.sh mission.sh; do
+for file in config.toml factory.sh rfc.sh mission.sh; do
   link "$d/herdr/$file" "$HOME/.config/herdr/$file"
 done
 

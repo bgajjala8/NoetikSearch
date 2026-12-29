@@ -17,7 +17,7 @@ command = "~/.config/herdr/rfc.sh"
 width = "85%"
 height = "90%"
 
-# ctrl+b i: Mission Control: live dashboard (left) + Chitti, your lead (right). See mission.sh.
+# ctrl+b i: Mission Control tab with Chitti, your lead. See mission.sh.
 [[keys.command]]
 key = "prefix+i"
 type = "shell"
