@@ -41,7 +41,7 @@ Uses Ghostty's own palette and background (`theme = "terminal"`). Every key star
 
 | Key | Does |
 | --- | --- |
-| `f` | Factory layout for the current repo: design + RFC list (left), your lead (right) |
+| `f` | Workspace for the current repo: tab 1 Workshop (design + RFCs), tab 2 Mission Control (Chitti) |
 | `d` | Pop up the current repo's RFCs in Glow. `q` closes it |
 | `i` | Mission Control tab: Chitti, your lead. Its agents show under the prompt; `/tasks` opens one |
 | `h` `j` `k` `l` | Move between panes |
@@ -51,6 +51,8 @@ Uses Ghostty's own palette and background (`theme = "terminal"`). Every key star
 | `x` | Close pane |
 | `b` | Hide the sidebar |
 | `?` | Every key |
+
+No prefix: `ctrl+1` Workshop, `ctrl+2` Mission Control.
 
 ## Glow
 

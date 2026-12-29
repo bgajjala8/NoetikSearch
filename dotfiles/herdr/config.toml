@@ -3,7 +3,11 @@ onboarding = false
 [theme]
 name = "terminal"
 
-# ctrl+b f: Design + Factory workspace for the current repo (see factory.sh)
+# ctrl+1 / ctrl+2 jump straight to tab 1 (Workshop) / tab 2 (Mission Control)
+[keys]
+switch_tab = "ctrl+1..9"
+
+# ctrl+b f: a workspace for the current repo with the Workshop and Mission Control tabs (see factory.sh)
 [[keys.command]]
 key = "prefix+f"
 type = "shell"
