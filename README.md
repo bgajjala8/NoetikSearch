@@ -17,11 +17,13 @@ Anything already in `~/.claude` is backed up first, with a `.bak` name.
 claude/
   CLAUDE.md          my rules for every project
   skills/
+    rfc/             /rfc: write an RFC as a Markdown PR, then answer review comments
     split-rfc/       /split-rfc: approved RFC → small GitHub issues
     correct/         /correct: an agent mistake → a test, lint rule or AGENTS.md line
     inbox/           /inbox: only what needs me, nothing else
   agents/
     reviewer.md      attacks a ticket branch before it becomes a PR
+    rfc-critic.md    attacks a draft RFC before I see it
 templates/
   AGENTS.md          starter agent file for each new repo
   pull_request_template.md   proof first, code second
@@ -30,12 +32,13 @@ install.sh           links claude/ into ~/.claude
 
 ## The flow
 
-1. Write an RFC in Claude Docs. Approve it.
-2. `/split-rfc` turns it into small issues, in order.
-3. One agent per issue, one worktree each.
-4. `reviewer` attacks each branch before its PR opens.
-5. `/inbox` shows what needs me. Notifications stay off.
-6. When an agent gets something wrong, `/correct` makes sure it never happens again.
+1. `/rfc` writes the RFC as a PR. `rfc-critic` attacks it first.
+2. I read it (`glow` or GitHub), comment on lines, and merge it to approve.
+3. `/split-rfc` turns it into small issues, in order.
+4. One agent per issue, one worktree each.
+5. `reviewer` attacks each branch before its PR opens.
+6. `/inbox` shows what needs me. Notifications stay off.
+7. When an agent gets something wrong, `/correct` makes sure it never happens again.
 
 ## New repo
 
