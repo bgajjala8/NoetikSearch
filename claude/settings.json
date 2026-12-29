@@ -21,5 +21,6 @@
     "command": "bash ~/.claude/statusline.sh"
   },
   "theme": "dark-ansi",
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "remoteControlAtStartup": true
 }
