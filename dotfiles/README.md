@@ -44,7 +44,7 @@ Uses Ghostty's own palette and background (`theme = "terminal"`). Every key star
 | --- | --- |
 | `f` | Factory layout for the current repo: design + RFC list (left), your lead (right) |
 | `d` | Pop up the current repo's RFCs in Glow. `q` closes it |
-| `i` | Mission Control: live dashboard + Chitti. `q` on the dashboard closes it |
+| `i` | Mission Control tab: live dashboard + Chitti. `q` on the dashboard closes the tab |
 | `h` `j` `k` `l` | Move between panes |
 | `v` / `-` | Split side by side / top and bottom |
 | `r` | Resize mode: arrows, then `esc` |

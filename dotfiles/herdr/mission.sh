@@ -1,24 +1,25 @@
 #!/bin/sh
-# Bound to ctrl+b i in config.toml: Mission Control.
+# Bound to ctrl+b i in config.toml: opens a "Mission Control" tab in the current workspace.
 #   left:  the live dashboard (board.sh): what needs you, what's running, what's broken
 #   right: Chitti, your lead (claude --agent lead), to act on it
 # Inside a repo it watches that repo; anywhere else, every repo in ~/code.
-# Pressing ctrl+b i again jumps back to the open Mission Control.
+# If the tab is already open, ctrl+b i jumps to it.
 set -eu
 PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 
-open=$(herdr workspace list | jq -r '.result.workspaces[] | select(.label | startswith("Mission Control")) | .workspace_id' | head -1)
+pane=$(herdr pane current)
+ws=$(echo "$pane" | jq -r '.result.pane.workspace_id')
+
+open=$(herdr tab list | jq -r --arg ws "$ws" '.result.tabs[] | select(.workspace_id == $ws and .label == "Mission Control") | .tab_id' | head -1)
 if [ -n "$open" ]; then
-  herdr workspace focus "$open" >/dev/null
+  herdr tab focus "$open" >/dev/null
   exit 0
 fi
 
-cwd=$(herdr pane current | jq -r '.result.pane.foreground_cwd // .result.pane.cwd')
+cwd=$(echo "$pane" | jq -r '.result.pane.foreground_cwd // .result.pane.cwd')
 dir=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || echo "$HOME/code")
-label="Mission Control"
-[ "$dir" != "$HOME/code" ] && label="Mission Control · $(basename "$dir")"
 
-left=$(herdr workspace create --cwd "$dir" --label "$label" --focus | jq -r '.result.root_pane.pane_id')
+left=$(herdr tab create --workspace "$ws" --cwd "$dir" --label "Mission Control" --focus | jq -r '.result.root_pane.pane_id')
 right=$(herdr pane split "$left" --direction right --ratio 0.45 --cwd "$dir" | jq -r '.result.pane.pane_id')
 herdr pane rename "$left" dashboard >/dev/null
 herdr pane rename "$right" chitti >/dev/null

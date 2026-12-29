@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The Mission Control dashboard (left pane of ctrl+b i, see mission.sh).
 # Reads git and GitHub only (no AI). Refreshes every minute.
-#   r  refresh now     q  close Mission Control
+#   r  refresh now     q  close the Mission Control tab
 # Usage: board.sh [dir]   dir = a repo, or ~/code for every repo (default: ~/code)
 PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 
@@ -65,10 +65,10 @@ draw() {
 
 quit() {
   printf '%s[?25h' "$e"
-  ws=$(herdr pane current 2>/dev/null | jq -r '.result.pane.workspace_id // empty')
-  case $(herdr workspace get "$ws" 2>/dev/null | jq -r '.result.workspace.label // .result.label // empty') in
-    "Mission Control"*) herdr workspace close "$ws" >/dev/null 2>&1 ;;
-  esac
+  tab=$(herdr pane current 2>/dev/null | jq -r '.result.pane.tab_id // empty')
+  if [ "$(herdr tab get "$tab" 2>/dev/null | jq -r '.result.tab.label // empty')" = "Mission Control" ]; then
+    herdr tab close "$tab" >/dev/null 2>&1
+  fi
   exit 0
 }
 trap quit INT TERM
