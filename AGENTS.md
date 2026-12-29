@@ -1,49 +1,36 @@
 # AGENTS.md
 
-Instructions for AI coding agents working in this repo.
+Rules for AI agents working in this repo.
 
 ## What this repo is
 
-A library of reusable prompts for AI coding tools. There is no application code, no
-build, no test suite and no dependencies. Every change is markdown.
+The user's AI software factory: global Claude Code rules, skills, agents and
+templates. No app code, no build. Every change is markdown or `install.sh`.
 
 ## Layout
 
 ```
-prompts/                    portable version of each prompt
-.github/prompts/            VS Code Copilot slash commands
-README.md                   the format spec
+claude/CLAUDE.md        global rules, linked to ~/.claude/CLAUDE.md
+claude/skills/<name>/   one skill per folder, SKILL.md inside
+claude/agents/<name>.md one subagent per file
+templates/              files copied into each new repo
+install.sh              links claude/ into ~/.claude
 ```
 
-Each prompt exists twice. `prompts/explain-pr.md` is the portable copy that works
-anywhere by copy-paste. `.github/prompts/explain-pr.prompt.md` is the same prompt using
-VS Code's native frontmatter and `${if input:...}` syntax. The base filename must match
-across both.
+## Rules
 
-## Adding or changing a prompt
-
-Write the portable copy first, then port it to the VS Code version. If you change one,
-change the other so they do not drift.
-
-The portable copy follows the structure in README.md: an H1 name, a one-line blockquote
-description, a `## Variables` section, an optional `## Modes` section, then `## Prompt`
-with the prompt body in a fenced block.
-
-Variables are `{{SCREAMING_SNAKE_CASE}}` and every one used in the body must be listed
-in `## Variables`. Modes are passed as a `{{MODE}}` value and the prompt body explains
-what each mode does. Do not use tool-specific syntax in the portable copy, that is what
-the `.github/prompts/` version is for.
-
-## Conventions
-
-Keep prompts plain markdown. No templating engines, no build step, no scripts.
-
-Prompt text should be direct and specific about the output it wants. If a prompt asks
-for structured output, spell out the exact sections.
-
-Recent commits use conventional commit prefixes, for example `feat: add prompt library`.
+- The user has ADHD and dyslexia. Write short lines, plain words, numbered steps.
+- Skills need frontmatter with `name` (same as the folder) and `description`
+  (what it does + when to use it).
+- Agents need frontmatter with `name`, `description` and `tools`.
+- A new skill or agent goes in the README's "What's here" list too.
+- Keep `install.sh` POSIX `sh`, and safe to run twice.
 
 ## Before you finish
 
-There is nothing to run. Check that any prompt you touched still matches the format in
-README.md, and that the portable and VS Code copies agree.
+```
+sh -n install.sh
+./install.sh --dry
+```
+
+Both must run without errors.

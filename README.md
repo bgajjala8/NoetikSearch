@@ -1,43 +1,50 @@
 # NoetikSearch
 
-Prompts I reuse, kept as plain markdown so they work in whatever tool I'm using.
+My AI software factory: the rules, skills and agents Claude Code uses on every project.
+
+## Install
 
 ```
-prompts/           the prompt itself
-.github/prompts/   VS Code slash command version
-AGENTS.md          notes for agents working in this repo
+./install.sh
 ```
 
-## The format
+It links these files into `~/.claude`, so editing a file here changes it everywhere.
+Anything already in `~/.claude` is backed up first, with a `.bak` name.
 
-One markdown file per prompt:
+## What's here
 
 ```
-# Prompt Name
-
-> What it does, in one line.
-
-## Variables
-What you need to fill in.
-
-## Modes (optional)
-The modes it supports.
-
-## Prompt
-The text you actually send.
+claude/
+  CLAUDE.md          my rules for every project
+  skills/
+    split-rfc/       /split-rfc: approved RFC → small GitHub issues
+    correct/         /correct: an agent mistake → a test, lint rule or AGENTS.md line
+    inbox/           /inbox: only what needs me, nothing else
+  agents/
+    reviewer.md      attacks a ticket branch before it becomes a PR
+templates/
+  AGENTS.md          starter agent file for each new repo
+  pull_request_template.md   proof first, code second
+install.sh           links claude/ into ~/.claude
 ```
 
-Variables look like `{{VARIABLE_NAME}}`, always caps. List every one you use under
-`## Variables` so it's clear what has to be filled in before running it.
+## The flow
 
-Modes are just a value passed in as `{{MODE}}`. The prompt body spells out what each
-mode should do and the model handles the branching. No conditionals, no templating, no
-tool-specific syntax.
+1. Write an RFC in Claude Docs. Approve it.
+2. `/split-rfc` turns it into small issues, in order.
+3. One agent per issue, one worktree each.
+4. `reviewer` attacks each branch before its PR opens.
+5. `/inbox` shows what needs me. Notifications stay off.
+6. When an agent gets something wrong, `/correct` makes sure it never happens again.
 
-## Using them
+## New repo
 
-In VS Code, use the copy in `.github/prompts/` and it shows up as a slash command.
-Anywhere else, open the file, copy the `## Prompt` section, fill in the variables and
-paste it.
+Copy the two templates in:
 
-[`prompts/explain-pr.md`](prompts/explain-pr.md) is a working example.
+```
+cp templates/AGENTS.md <repo>/AGENTS.md
+mkdir -p <repo>/.github && cp templates/pull_request_template.md <repo>/.github/
+echo '@AGENTS.md' > <repo>/CLAUDE.md
+```
+
+Then fill in the blanks in `AGENTS.md`.
