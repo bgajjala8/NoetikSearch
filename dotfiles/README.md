@@ -36,7 +36,7 @@ Solarized Dark - Vivid, PlemolJP Console NF at 15pt, thicker strokes, taller cel
 
 ## herdr
 
-Solarized colors to match Ghostty. Every key starts with `ctrl+b`:
+Uses Ghostty's own palette and background (`theme = "terminal"`). Every key starts with `ctrl+b`:
 
 | Key | Does |
 | --- | --- |

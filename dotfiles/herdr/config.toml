@@ -27,23 +27,8 @@ tab_bar_right = [
 ]
 tab_bar_right_separator = "  │  "
 
-# Solarized Dark - Vivid, to match Ghostty
+# Match Ghostty exactly: "terminal" theme uses Ghostty's own palette,
+# and "reset" lets Ghostty's background (opacity + blur) show through.
 [theme.custom]
 panel_bg = "reset"
-sidebar_bg = "#062b36"
-active_row_bg = "#0a3a47"
-selection_bg = "#0f4552"
-surface0 = "#073642"
-surface1 = "#0a3a47"
-overlay0 = "#6e8b95"
-overlay1 = "#7895a0"
-text = "#c5d1d1"
-subtext0 = "#91a8aa"
-accent = "#529ef9"
-blue = "#529ef9"
-green = "#94b109"
-yellow = "#d49a0a"
-red = "#f86265"
-teal = "#32b9aa"
-mauve = "#8987d3"
-peach = "#fb5c41"
+sidebar_bg = "reset"
