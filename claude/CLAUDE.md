@@ -36,6 +36,6 @@ I have ADHD and dyslexia.
 - Follow the repo's own CLAUDE.md and conventions first.
 
 ## My setup
-- macOS, Ghostty + herdr, zsh (config in `~/code/dotfiles`), VS Code with Vim keys.
+- macOS, Ghostty + herdr, zsh (config in `~/code/NoetikSearch/dotfiles`), VS Code with Vim keys.
 - Repos live in `~/code`. Diffs: delta, lazygit.
 - Dark theme (Solarized Dark - Vivid, PlemolJP Nerd Font). I have astigmatism: prefer readable, higher-contrast output.
