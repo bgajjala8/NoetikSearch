@@ -43,7 +43,7 @@ install.sh           links everything into place
 6. `ctrl+b i` opens Mission Control: Chitti and its agents. Chitti pings my phone only when I am needed.
 7. When an agent gets something wrong, `/correct` makes sure it never happens again.
 
-In herdr, `ctrl+b f` opens the layout: design and the RFC list on the left, your lead on the right.
+In herdr, `ctrl+b f` opens a repo's workspace with two tabs: `ctrl+1` Workshop (design + RFCs), `ctrl+2` Mission Control (Chitti).
 `ctrl+b i` opens Mission Control, and `ctrl+b d` shows the RFCs.
 
 ## Your lead
