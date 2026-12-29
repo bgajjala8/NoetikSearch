@@ -1,4 +1,7 @@
 {
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/code/NoetikSearch/claude/mods/spell-fix:~/code/NoetikSearch/claude/mods/solarized-rows"
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -13,8 +16,10 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline.sh"
+  },
   "theme": "dark-ansi",
-  "env": {
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/code/dotfiles/claude/mods/spell-fix:~/code/dotfiles/claude/mods/solarized-rows"
-  }
+  "agentPushNotifEnabled": true
 }
