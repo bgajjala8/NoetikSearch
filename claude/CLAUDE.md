@@ -37,4 +37,4 @@ I have ADHD and dyslexia.
 ## My setup
 - macOS, Ghostty + herdr, zsh (config in `~/code/dotfiles`), VS Code with Vim keys.
 - Repos live in `~/code`. Diffs: delta, lazygit.
-- Light theme (PaperColor). I have astigmatism: prefer readable, higher-contrast output.
+- Dark theme (Solarized Dark - Vivid, PlemolJP Nerd Font). I have astigmatism: prefer readable, higher-contrast output.
