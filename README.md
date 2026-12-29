@@ -22,7 +22,7 @@ To see if a tool replaced a link with a copy:
 claude/              Claude Code: how it works with me
   CLAUDE.md          my rules for every project
   skills/            /rfc, /split-rfc, /correct
-  agents/            lead, reviewer, rfc-critic
+  agents/            lead (Chitti), designer (Sana), reviewer, rfc-critic
   mods/              spell-fix, solarized-rows
   settings.json      theme, status line, mods
   statusline.sh      powerline status line
@@ -43,7 +43,7 @@ install.sh           links everything into place
 6. `ctrl+b i` opens Mission Control: Chitti and its agents. Chitti pings my phone only when I am needed.
 7. When an agent gets something wrong, `/correct` makes sure it never happens again.
 
-In herdr, `ctrl+b f` opens a repo's workspace with two tabs: `ctrl+1` Workshop (design + RFCs), `ctrl+2` Mission Control (Chitti).
+In herdr, `ctrl+b f` opens a repo's workspace with two tabs: `ctrl+1` Workshop (Sana + RFCs), `ctrl+2` Mission Control (Chitti).
 `ctrl+b i` opens Mission Control, and `ctrl+b d` shows the RFCs.
 
 ## Your lead
