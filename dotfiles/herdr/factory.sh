@@ -3,12 +3,26 @@
 # with two tabs in fixed spots:
 #   ctrl+1  Workshop:        design Claude (you + /rfc), and the repo's RFCs in Glow beside it
 #   ctrl+2  Mission Control: Chitti, your lead (claude --agent lead), who runs the ticket agents
+# Outside a repo it lists the repos in ~/code to pick from (fzf; esc cancels).
+# If the repo's workspace is already open, it jumps there instead.
 set -eu
 PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 
 cwd=$(herdr pane current | jq -r '.result.pane.foreground_cwd // .result.pane.cwd')
-dir=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || echo "$cwd")
+dir=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || true)
+if [ -z "$dir" ]; then
+  pick=$(for d in "$HOME"/code/*/; do [ -d "$d.git" ] && basename "$d"; done |
+         fzf --prompt='  repo › ' --height=100% --reverse --no-info --pointer='▌' \
+             --color='bg+:#073642,fg+:#c5d1d1,pointer:#529ef9,prompt:#529ef9,hl:#d49a0a,hl+:#d49a0a') || exit 0
+  dir="$HOME/code/$pick"
+fi
 name=$(basename "$dir")
+
+open=$(herdr workspace list | jq -r --arg n "$name" '.result.workspaces[] | select(.label == $n) | .workspace_id' | head -1)
+if [ -n "$open" ]; then
+  herdr workspace focus "$open" >/dev/null
+  exit 0
+fi
 
 # Tab 1: Workshop
 made=$(herdr workspace create --cwd "$dir" --label "$name" --focus)
