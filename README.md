@@ -22,7 +22,7 @@ To see if a tool replaced a link with a copy:
 claude/              Claude Code: how it works with me
   CLAUDE.md          my rules for every project
   skills/            /rfc, /split-rfc, /correct
-  agents/            lead (Chitti), designer (Sana), reviewer, rfc-critic
+  agents/            lead (Chitti), designer (Sana), thinker (Nila), reviewer, rfc-critic
   mods/              spell-fix, solarized-rows
   settings.json      theme, status line, mods
   statusline.sh      powerline status line
@@ -69,3 +69,11 @@ Then fill in the blanks in `AGENTS.md`.
 ## Moved here
 
 `dotfiles/` came from the old `bgajjala8/dotfiles` repo, with its history. That repo is archived.
+
+## Nila, to think out loud
+
+For thoughts that aren't a project. Nila talks them through and saves notes to
+my private `brain` repo.
+
+1. Press `ctrl+⌥+N` in any app.
+2. Type `nila`.
