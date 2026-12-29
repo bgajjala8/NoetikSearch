@@ -72,8 +72,8 @@ Then fill in the blanks in `AGENTS.md`.
 
 ## Nila, to think out loud
 
-For thoughts that aren't a project. Nila talks them through and saves notes to
-my private `brain` repo.
+For thoughts that aren't a project. Nila talks them through and opens a PR to my
+private `brain` repo with what to remember. Merging it means remembered.
 
 ```
 nila
