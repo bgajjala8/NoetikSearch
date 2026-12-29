@@ -1,6 +1,6 @@
 {
   "env": {
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/code/NoetikSearch/claude/mods/spell-fix:~/code/NoetikSearch/claude/mods/solarized-rows"
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/code/noetik/claude/mods/spell-fix:~/code/noetik/claude/mods/solarized-rows"
   },
   "hooks": {
     "SessionStart": [

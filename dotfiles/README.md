@@ -67,8 +67,8 @@ delta as the pager, zdiff3 conflicts. lazygit renders diffs with delta.
 ```sh
 brew install git-delta lazygit direnv fzf fd bat zoxide glow herdr jq \
   zsh-autosuggestions zsh-syntax-highlighting
-git clone git@github.com:bgajjala8/NoetikSearch.git ~/code/NoetikSearch
-~/code/NoetikSearch/install.sh
+git clone git@github.com:bgajjala8/noetik.git ~/code/noetik
+~/code/noetik/install.sh
 ```
 
 Install the PlemolJP Console NF font, then run `herdr integration install claude`.

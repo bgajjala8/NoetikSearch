@@ -11,7 +11,7 @@ sentences, tables and diagrams over paragraphs, the point first.
 ## 1. Set up
 
 1. Find the repo. A product → its own repo. The user's workflow or
-   factory → `~/code/NoetikSearch`.
+   factory → `~/code/noetik`.
 2. Pick the number: the next free `docs/rfc-NNN/` (001, 002, ...).
 3. Branch from `main`: `rfc/NNN-<short-name>`.
 4. Ask at most one question at a time, and only what you can't find out.
