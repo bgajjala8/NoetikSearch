@@ -7,11 +7,13 @@ name = "terminal"
 [keys]
 switch_tab = "ctrl+1..9"
 
-# ctrl+b f: a workspace for the current repo with the Workshop and Mission Control tabs (see factory.sh)
+# ctrl+b f: a workspace for the current repo with the Workshop and Mission Control tabs (see factory.sh). Outside a repo, pick one.
 [[keys.command]]
 key = "prefix+f"
-type = "shell"
+type = "popup"
 command = "~/.config/herdr/factory.sh"
+width = "50%"
+height = "40%"
 
 # ctrl+b d: pop up the current repo's RFCs in Glow (see rfc.sh). q closes it.
 [[keys.command]]
