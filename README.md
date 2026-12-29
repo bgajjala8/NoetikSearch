@@ -21,7 +21,7 @@ To see if a tool replaced a link with a copy:
 ```
 claude/              Claude Code: how it works with me
   CLAUDE.md          my rules for every project
-  skills/            /rfc, /split-rfc, /correct, /inbox
+  skills/            /rfc, /split-rfc, /correct
   agents/            lead, reviewer, rfc-critic
   mods/              spell-fix, solarized-rows
   settings.json      theme, status line, mods
@@ -40,7 +40,7 @@ install.sh           links everything into place
 3. `/split-rfc` turns it into small issues, in order.
 4. One agent per issue, one worktree each.
 5. `reviewer` attacks each branch before its PR opens.
-6. `/inbox` shows what needs me. Notifications stay off.
+6. The lead shows what needs me, and `ctrl+b i` pops up the same board. Notifications stay off.
 7. When an agent gets something wrong, `/correct` makes sure it never happens again.
 
 In herdr, `ctrl+b f` opens the layout: design and the RFC list on the left, your lead on the right.
