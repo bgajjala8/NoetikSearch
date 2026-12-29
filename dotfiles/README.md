@@ -15,6 +15,7 @@ herdr/config.toml    ~/.config/herdr/config.toml
 herdr/factory.sh     ~/.config/herdr/factory.sh
 herdr/rfc.sh         ~/.config/herdr/rfc.sh
 herdr/board.sh       ~/.config/herdr/board.sh
+herdr/mission.sh     ~/.config/herdr/mission.sh
 glow/solarized.json  ~/.config/glow/solarized.json
 git/gitconfig        ~/.gitconfig
 lazygit/config.yml   ~/Library/Application Support/lazygit/config.yml
@@ -43,7 +44,7 @@ Uses Ghostty's own palette and background (`theme = "terminal"`). Every key star
 | --- | --- |
 | `f` | Factory layout for the current repo: design + RFC list (left), your lead (right) |
 | `d` | Pop up the current repo's RFCs in Glow. `q` closes it |
-| `i` | Pop up the board: needs you, running, broken. Any key closes it |
+| `i` | Mission Control: live dashboard + Chitti. `q` on the dashboard closes it |
 | `h` `j` `k` `l` | Move between panes |
 | `v` / `-` | Split side by side / top and bottom |
 | `r` | Resize mode: arrows, then `esc` |
