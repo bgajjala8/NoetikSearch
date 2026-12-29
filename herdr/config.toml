@@ -3,6 +3,20 @@ onboarding = false
 [theme]
 name = "terminal"
 
+# ctrl+b f: Design + Factory workspace for the current repo (see factory.sh)
+[[keys.command]]
+key = "prefix+f"
+type = "shell"
+command = "~/.config/herdr/factory.sh"
+
+# ctrl+b d: pop up the current repo's RFCs in Glow (see rfc.sh). q closes it.
+[[keys.command]]
+key = "prefix+d"
+type = "popup"
+command = "~/.config/herdr/rfc.sh"
+width = "85%"
+height = "90%"
+
 [ui]
 status_indicators = "symbols"
 tab_bar_right = [
@@ -12,3 +26,24 @@ tab_bar_right = [
   { type = "datetime", format = " %a %d %b  %H:%M" },
 ]
 tab_bar_right_separator = "  │  "
+
+# Solarized Dark - Vivid, to match Ghostty
+[theme.custom]
+panel_bg = "reset"
+sidebar_bg = "#062b36"
+active_row_bg = "#0a3a47"
+selection_bg = "#0f4552"
+surface0 = "#073642"
+surface1 = "#0a3a47"
+overlay0 = "#6e8b95"
+overlay1 = "#7895a0"
+text = "#c5d1d1"
+subtext0 = "#91a8aa"
+accent = "#529ef9"
+blue = "#529ef9"
+green = "#94b109"
+yellow = "#d49a0a"
+red = "#f86265"
+teal = "#32b9aa"
+mauve = "#8987d3"
+peach = "#fb5c41"
