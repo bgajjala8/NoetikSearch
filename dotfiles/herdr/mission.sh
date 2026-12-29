@@ -17,7 +17,8 @@ fi
 
 cwd=$(echo "$pane" | jq -r '.result.pane.foreground_cwd // .result.pane.cwd')
 dir=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || echo "$HOME/code")
+name=$(basename "$dir"); [ "$dir" = "$HOME/code" ] && name="all repos"
 
 chitti=$(herdr tab create --workspace "$ws" --cwd "$dir" --label "Mission Control" --focus | jq -r '.result.root_pane.pane_id')
 herdr pane rename "$chitti" chitti >/dev/null
-herdr pane run "$chitti" "claude --agent chitti" >/dev/null
+herdr pane run "$chitti" "claude --agent chitti -n 'Chitti · $name' --remote-control 'Chitti · $name'" >/dev/null
