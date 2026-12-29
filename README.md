@@ -17,6 +17,7 @@ herdr/config.toml   ~/.config/herdr/config.toml
 git/gitconfig       ~/.gitconfig
 lazygit/config.yml  ~/Library/Application Support/lazygit/config.yml
 claude/settings.json ~/.claude/settings.json
+claude/statusline.sh ~/.claude/statusline.sh
 claude/mods/        Claude Code mods (todo-panel, spell-fix)
 fish/               ~/.config/fish (old, not in use)
 ```
