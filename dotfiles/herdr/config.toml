@@ -17,13 +17,11 @@ command = "~/.config/herdr/rfc.sh"
 width = "85%"
 height = "90%"
 
-# ctrl+b i: pop up the board: what needs you, what is running, what is broken (see board.sh)
+# ctrl+b i: Mission Control: live dashboard (left) + Chitti, your lead (right). See mission.sh.
 [[keys.command]]
 key = "prefix+i"
-type = "popup"
-command = "~/.config/herdr/board.sh"
-width = "80%"
-height = "70%"
+type = "shell"
+command = "~/.config/herdr/mission.sh"
 
 [ui]
 status_indicators = "symbols"
