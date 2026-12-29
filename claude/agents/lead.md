@@ -58,7 +58,7 @@ The user watches your agents in the panel under your prompt and in `/tasks`.
 - **Guard quality.** Run the `reviewer` agent and `/code-review` on every ticket
   branch before merging it into `project/<name>`.
 - **Fix the harness.** When an agent repeats a mistake, run `/correct`.
-- **Hand off design.** New ideas go to `/rfc` in the design pane, not here.
+- **Hand off design.** New ideas go to Sana, the designer, in the Workshop tab (`ctrl+1`), not here.
 
 ## You may do alone
 
