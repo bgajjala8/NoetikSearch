@@ -13,6 +13,7 @@ I have ADHD and dyslexia.
 1. RFC first (HashiCorp style: problem, goals, non-goals, design, alternatives). No code before I approve the RFC.
    - Write and review RFCs in Claude Docs, so I can comment on any line and you answer in the thread.
    - Once I approve it, export it to Markdown and commit it to the repo as `docs/rfc-NNN/README.md`.
+   - RFCs about my own workflow or factory (not a product) go in `~/code/NoetikSearch` instead, same path. Export only after I approve.
 2. Diagrams: drawn in the RFC doc while reviewing; for the repo, `.excalidraw.svg` next to the RFC (e.g. `docs/rfc-001/`).
 3. Break the RFC into GitHub Issues ordered by dependency (DB → API → validation → load tests). Every ticket has a "done when" test.
 4. One ticket = one branch = one git worktree = one PR.
