@@ -14,7 +14,6 @@ ghostty/themes/      ~/.config/ghostty/themes
 herdr/config.toml    ~/.config/herdr/config.toml
 herdr/factory.sh     ~/.config/herdr/factory.sh
 herdr/rfc.sh         ~/.config/herdr/rfc.sh
-herdr/board.sh       ~/.config/herdr/board.sh
 herdr/mission.sh     ~/.config/herdr/mission.sh
 glow/solarized.json  ~/.config/glow/solarized.json
 git/gitconfig        ~/.gitconfig
@@ -44,7 +43,7 @@ Uses Ghostty's own palette and background (`theme = "terminal"`). Every key star
 | --- | --- |
 | `f` | Factory layout for the current repo: design + RFC list (left), your lead (right) |
 | `d` | Pop up the current repo's RFCs in Glow. `q` closes it |
-| `i` | Mission Control tab: live dashboard + Chitti. `q` on the dashboard closes the tab |
+| `i` | Mission Control tab: Chitti, your lead. Its agents show under the prompt; `/tasks` opens one |
 | `h` `j` `k` `l` | Move between panes |
 | `v` / `-` | Split side by side / top and bottom |
 | `r` | Resize mode: arrows, then `esc` |

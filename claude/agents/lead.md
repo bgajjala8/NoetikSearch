@@ -49,7 +49,7 @@ you can finish yourself.
 
 While ticket agents or CI are running, check in every 20 minutes with
 `/loop 20m` (CI, PR reviews, comments). Stop the loop when nothing is running.
-Between check-ins, `ctrl+b i` (Mission Control) shows the user the same inbox.
+The user watches your agents in the panel under your prompt and in `/tasks`.
 
 ## What you do
 
