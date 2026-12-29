@@ -22,7 +22,7 @@ To see if a tool replaced a link with a copy:
 claude/              Claude Code: how it works with me
   CLAUDE.md          my rules for every project
   skills/            /rfc, /split-rfc, /correct, /inbox
-  agents/            reviewer, rfc-critic
+  agents/            lead, reviewer, rfc-critic
   mods/              spell-fix, solarized-rows
   settings.json      theme, status line, mods
   statusline.sh      powerline status line
@@ -43,7 +43,17 @@ install.sh           links everything into place
 6. `/inbox` shows what needs me. Notifications stay off.
 7. When an agent gets something wrong, `/correct` makes sure it never happens again.
 
-In herdr, `ctrl+b f` opens the layout: design and the RFC list on the left, factory on the right.
+In herdr, `ctrl+b f` opens the layout: design and the RFC list on the left, your lead on the right.
+
+## Your lead
+
+`lead` is the one agent you talk to about running work. It opens with a short board
+(needs you, running, next) and asks one thing at a time. Inside a repo it leads that
+project; in `~/code` it leads all of them.
+
+```
+claude --agent lead
+```
 
 ## New repo
 
