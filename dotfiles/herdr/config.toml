@@ -17,6 +17,14 @@ command = "~/.config/herdr/rfc.sh"
 width = "85%"
 height = "90%"
 
+# ctrl+b i: pop up the board: what needs you, what is running, what is broken (see board.sh)
+[[keys.command]]
+key = "prefix+i"
+type = "popup"
+command = "~/.config/herdr/board.sh"
+width = "80%"
+height = "70%"
+
 [ui]
 status_indicators = "symbols"
 tab_bar_right = [
