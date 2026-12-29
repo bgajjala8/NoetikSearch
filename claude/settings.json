@@ -1,0 +1,25 @@
+{
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/code/NoetikSearch/claude/mods/spell-fix:~/code/NoetikSearch/claude/mods/solarized-rows"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/Users/bgajjala/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline.sh"
+  },
+  "theme": "dark-ansi",
+  "agentPushNotifEnabled": true
+}

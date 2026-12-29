@@ -1,6 +1,7 @@
 # NoetikSearch
 
-My AI software factory: the rules, skills and agents Claude Code uses on every project.
+My second brain: how I work, the AI factory that works with me, and my machine setup.
+One repo, linked into place, so nothing drifts.
 
 ## Install
 
@@ -8,38 +9,43 @@ My AI software factory: the rules, skills and agents Claude Code uses on every p
 ./install.sh
 ```
 
-It links these files into `~/.claude`, so editing a file here changes it everywhere.
-Anything already in `~/.claude` is backed up first, with a `.bak` name.
+It links every file into place and backs up what was there as `.bak`.
+To see if a tool replaced a link with a copy:
+
+```
+./install.sh --check
+```
 
 ## What's here
 
 ```
-claude/
+claude/              Claude Code: how it works with me
   CLAUDE.md          my rules for every project
-  skills/
-    split-rfc/       /split-rfc: approved RFC → small GitHub issues
-    correct/         /correct: an agent mistake → a test, lint rule or AGENTS.md line
-    inbox/           /inbox: only what needs me, nothing else
-  agents/
-    reviewer.md      attacks a ticket branch before it becomes a PR
-templates/
-  AGENTS.md          starter agent file for each new repo
-  pull_request_template.md   proof first, code second
-install.sh           links claude/ into ~/.claude
+  skills/            /rfc, /split-rfc, /correct, /inbox
+  agents/            reviewer, rfc-critic
+  mods/              spell-fix, solarized-rows
+  settings.json      theme, status line, mods
+  statusline.sh      powerline status line
+dotfiles/            zsh, Ghostty, herdr, Glow, git, lazygit (see dotfiles/README.md)
+docs/rfc-NNN/        RFCs about my own workflow
+notes/               things I want to remember
+templates/           AGENTS.md and PR template for new repos
+install.sh           links everything into place
 ```
 
 ## The flow
 
-1. Write an RFC in Claude Docs. Approve it.
-2. `/split-rfc` turns it into small issues, in order.
-3. One agent per issue, one worktree each.
-4. `reviewer` attacks each branch before its PR opens.
-5. `/inbox` shows what needs me. Notifications stay off.
-6. When an agent gets something wrong, `/correct` makes sure it never happens again.
+1. `/rfc` writes the RFC as a PR. `rfc-critic` attacks it first.
+2. I read it (`ctrl+b d` in herdr, or GitHub), comment on lines, and merge it to approve.
+3. `/split-rfc` turns it into small issues, in order.
+4. One agent per issue, one worktree each.
+5. `reviewer` attacks each branch before its PR opens.
+6. `/inbox` shows what needs me. Notifications stay off.
+7. When an agent gets something wrong, `/correct` makes sure it never happens again.
+
+In herdr, `ctrl+b f` opens the layout: design and the RFC list on the left, factory on the right.
 
 ## New repo
-
-Copy the two templates in:
 
 ```
 cp templates/AGENTS.md <repo>/AGENTS.md
@@ -48,3 +54,7 @@ echo '@AGENTS.md' > <repo>/CLAUDE.md
 ```
 
 Then fill in the blanks in `AGENTS.md`.
+
+## Moved here
+
+`dotfiles/` came from the old `bgajjala8/dotfiles` repo, with its history. That repo is archived.

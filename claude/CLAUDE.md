@@ -11,10 +11,10 @@ I have ADHD and dyslexia.
 
 ## Project flow
 1. RFC first (HashiCorp style: problem, goals, non-goals, design, alternatives). No code before I approve the RFC.
-   - Write and review RFCs in Claude Docs, so I can comment on any line and you answer in the thread.
-   - Once I approve it, export it to Markdown and commit it to the repo as `docs/rfc-NNN/README.md`.
-   - RFCs about my own workflow or factory (not a product) go in `~/code/NoetikSearch` instead, same path. Export only after I approve.
-2. Diagrams: drawn in the RFC doc while reviewing; for the repo, `.excalidraw.svg` next to the RFC (e.g. `docs/rfc-001/`).
+   - Write RFCs with `/rfc`: a Markdown PR adding `docs/rfc-NNN/README.md` to the project repo. RFCs about my own workflow or factory go in `~/code/NoetikSearch`.
+   - I review by commenting on lines in the PR, or by telling you in chat. You push the fix and reply in each thread.
+   - Merging the RFC PR means approved. Only I merge it.
+2. Diagrams: Mermaid blocks inside the RFC, so GitHub draws them.
 3. Break the RFC into GitHub Issues ordered by dependency (DB → API → validation → load tests). Every ticket has a "done when" test.
 4. One ticket = one branch = one git worktree = one PR.
 5. Ticket PRs go into the project's long-lived branch (`project/<name>`), not `main`. Merge the long-lived branch to `main` at each milestone. Rebase it on `main` regularly.
@@ -36,6 +36,6 @@ I have ADHD and dyslexia.
 - Follow the repo's own CLAUDE.md and conventions first.
 
 ## My setup
-- macOS, Ghostty + herdr, zsh (config in `~/code/dotfiles`), VS Code with Vim keys.
+- macOS, Ghostty + herdr, zsh (config in `~/code/NoetikSearch/dotfiles`), VS Code with Vim keys.
 - Repos live in `~/code`. Diffs: delta, lazygit.
 - Dark theme (Solarized Dark - Vivid, PlemolJP Nerd Font). I have astigmatism: prefer readable, higher-contrast output.

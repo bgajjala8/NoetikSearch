@@ -1,0 +1,4 @@
+# Fish runtime state that should never be published
+fish/fish_history
+fish/.fish_history
+fish/fishd.*

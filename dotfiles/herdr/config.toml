@@ -1,0 +1,34 @@
+onboarding = false
+
+[theme]
+name = "terminal"
+
+# ctrl+b f: Design + Factory workspace for the current repo (see factory.sh)
+[[keys.command]]
+key = "prefix+f"
+type = "shell"
+command = "~/.config/herdr/factory.sh"
+
+# ctrl+b d: pop up the current repo's RFCs in Glow (see rfc.sh). q closes it.
+[[keys.command]]
+key = "prefix+d"
+type = "popup"
+command = "~/.config/herdr/rfc.sh"
+width = "85%"
+height = "90%"
+
+[ui]
+status_indicators = "symbols"
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = "sysctl -n vm.loadavg | awk '{print \"load \" $2}'", interval_seconds = 10, timeout_seconds = 2 },
+  { type = "hostname" },
+  { type = "datetime", format = " %a %d %b  %H:%M" },
+]
+tab_bar_right_separator = "  │  "
+
+# Match Ghostty exactly: "terminal" theme uses Ghostty's own palette,
+# and "reset" lets Ghostty's background (opacity + blur) show through.
+[theme.custom]
+panel_bg = "reset"
+sidebar_bg = "reset"
