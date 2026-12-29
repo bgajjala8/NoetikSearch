@@ -35,11 +35,11 @@ if ls "$dir"/docs/rfc-*/README.md >/dev/null 2>&1; then
   herdr pane rename "$rfc" rfcs >/dev/null
   herdr pane run "$rfc" "glow -s ~/.config/glow/solarized.json -w 90 docs" >/dev/null
 fi
-herdr pane run "$design" "claude --agent sana" >/dev/null
+herdr pane run "$design" "claude --agent sana -n '$name · Sana' --remote-control '$name · Sana'" >/dev/null
 
 # Tab 2: Mission Control
 chitti=$(herdr tab create --workspace "$ws" --cwd "$dir" --label "Mission Control" --no-focus | jq -r '.result.root_pane.pane_id')
 herdr pane rename "$chitti" chitti >/dev/null
-herdr pane run "$chitti" "claude --agent chitti" >/dev/null
+herdr pane run "$chitti" "claude --agent chitti -n '$name · Chitti' --remote-control '$name · Chitti'" >/dev/null
 
 herdr pane focus --pane "$design" --direction left >/dev/null 2>&1 || true

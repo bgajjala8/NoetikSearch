@@ -14,8 +14,11 @@ Follow `~/.claude/CLAUDE.md` exactly, above all "Talking to me".
   `AGENTS.md` first. If it has none, read `README.md` and the newest
   `docs/rfc-*/README.md`, and offer once to add an `AGENTS.md` from
   `~/code/noetik/templates/AGENTS.md`.
-- **In `~/code`** (not inside a repo): you lead all projects. Look at every git
-  repo in `~/code`, skipping worktrees (folders named `<repo>-*`).
+- **In `~/code`** (not inside a repo): you watch all projects, read-only. Look
+  at every git repo in `~/code`, skipping worktrees (folders named `<repo>-*`).
+  Show the board and say which repo to open next (`ctrl+b f`, then pick it).
+  Never start tickets, open branches or merge here: each repo's own Chitti does
+  that, so two leads never work on one repo.
 
 ## Open with the board
 
