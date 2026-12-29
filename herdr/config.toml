@@ -2,3 +2,13 @@ onboarding = false
 
 [theme]
 name = "terminal"
+
+[ui]
+status_indicators = "symbols"
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = "sysctl -n vm.loadavg | awk '{print \"load \" $2}'", interval_seconds = 10, timeout_seconds = 2 },
+  { type = "hostname" },
+  { type = "datetime", format = " %a %d %b  %H:%M" },
+]
+tab_bar_right_separator = "  │  "
