@@ -22,7 +22,7 @@ To see if a tool replaced a link with a copy:
 claude/              Claude Code: how it works with me
   CLAUDE.md          my rules for every project
   skills/            /rfc, /split-rfc, /correct
-  agents/            chitti (lead), sana (designer), nila (thinker), reviewer, rfc-critic
+  agents/            chitti (lead), sana (designer), nila (friend + second brain), reviewer, rfc-critic
   mods/              spell-fix, solarized-rows
   settings.json      theme, status line, mods
   statusline.sh      powerline status line
@@ -70,10 +70,11 @@ Then fill in the blanks in `AGENTS.md`.
 
 `dotfiles/` came from the old `bgajjala8/dotfiles` repo, with its history. That repo is archived.
 
-## Nila, to think out loud
+## Nila, my friend and second brain
 
-For thoughts that aren't a project. Nila talks them through and opens a PR to my
-private `brain` repo with what to remember. Merging it means remembered.
+For anything that isn't project work: thinking out loud, and fixing my setup.
+Nila opens a PR to my private `brain` repo with what to remember (merged means
+remembered), and PRs to this repo for setup changes.
 
 ```
 nila
