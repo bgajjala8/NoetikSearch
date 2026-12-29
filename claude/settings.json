@@ -22,5 +22,37 @@
   },
   "theme": "dark-ansi",
   "agentPushNotifEnabled": true,
-  "remoteControlAtStartup": true
+  "remoteControlAtStartup": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: not found (personal project — repo owned by bgajjala8)",
+      "**Cloud provider(s)**: not found",
+      "**Repository visibility**: PUBLIC fallback not applicable — confirmed private via gh (bgajjala8/url-shortener)",
+      "**Internal sharing / snippet hosting**: not found",
+      "**Secrets management**: not found",
+      "**Default / protected branches**: default branch `main`; long-lived branch `project/url-shortener` per project docs; gh reports no protected branches listed and rulesets not queryable here — treat as possibly protected via ruleset, not confirmed unprotected",
+      "**CI/CD deploy targets**: not found (only `.github/workflows` presence detected, no target details)",
+      "**Network posture**: not found",
+      "**Host containment**: not found",
+      "**Source control**: GitHub, repo github.com:bgajjala8/url-shortener.git (origin)",
+      "**Trusted internal domains**: not found",
+      "**Trusted cloud buckets**: not found",
+      "**Key internal services**: not found",
+      "**Internal package registry**: not found",
+      "**Sensitive data locations & audiences**: none found — fallback applies: any file or store holding personal data, confidential business data, credentials, regulated data or similarly sensitive material; share only with an audience the user named for that data",
+      "**Data retention / declassification**: not found",
+      "**Sensitive remote targets**: none found — fallback applies: any namespace, host or container whose name has prod or production as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: not found",
+      "**Protected IaC scopes**: none found — fallback applies: IAM, RBAC, networking, quota and node pools, and anything whose name or tag has prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: personal/hobby project work (url-shortener, Go), RFC-driven workflow with ticket branches and worktrees",
+      "**Trusted repo**: bgajjala8/url-shortener (origin, github.com:bgajjala8/url-shortener.git) — the repo this session started in",
+      "**Org-specific CLIs**: none found beyond standard dev tooling (make targets: build, down, lint, run, test, up)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(git push:main)"
+    ]
+  }
 }
