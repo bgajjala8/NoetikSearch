@@ -44,6 +44,7 @@ install.sh           links everything into place
 7. When an agent gets something wrong, `/correct` makes sure it never happens again.
 
 In herdr, `ctrl+b f` opens the layout: design and the RFC list on the left, your lead on the right.
+`ctrl+b i` pops up the board, and `ctrl+b d` pops up the RFCs.
 
 ## Your lead
 
