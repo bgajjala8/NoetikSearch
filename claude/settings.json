@@ -13,7 +13,7 @@
       }
     ]
   },
-  "theme": "light",
+  "theme": "dark",
   "env": {
     "CLAUDE_CODE_PLUGIN_DIRS": "~/code/dotfiles/claude/mods/todo-panel:~/code/dotfiles/claude/mods/spell-fix"
   }
