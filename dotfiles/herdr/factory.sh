@@ -1,8 +1,8 @@
 #!/bin/sh
 # Bound to ctrl+b f in config.toml. Opens a workspace for the focused pane's repo,
 # with two tabs in fixed spots:
-#   ctrl+1  Workshop:        Sana, your designer (claude --agent designer), and the repo's RFCs in Glow beside it
-#   ctrl+2  Mission Control: Chitti, your lead (claude --agent lead), who runs the ticket agents
+#   ctrl+1  Workshop:        Sana, your designer (claude --agent sana), and the repo's RFCs in Glow beside it
+#   ctrl+2  Mission Control: Chitti, your lead (claude --agent chitti), who runs the ticket agents
 # Outside a repo it lists the repos in ~/code to pick from (fzf; esc cancels).
 # If the repo's workspace is already open, it jumps there instead.
 set -eu
@@ -35,11 +35,11 @@ if ls "$dir"/docs/rfc-*/README.md >/dev/null 2>&1; then
   herdr pane rename "$rfc" rfcs >/dev/null
   herdr pane run "$rfc" "glow -s ~/.config/glow/solarized.json -w 90 docs" >/dev/null
 fi
-herdr pane run "$design" "claude --agent designer" >/dev/null
+herdr pane run "$design" "claude --agent sana" >/dev/null
 
 # Tab 2: Mission Control
 chitti=$(herdr tab create --workspace "$ws" --cwd "$dir" --label "Mission Control" --no-focus | jq -r '.result.root_pane.pane_id')
 herdr pane rename "$chitti" chitti >/dev/null
-herdr pane run "$chitti" "claude --agent lead" >/dev/null
+herdr pane run "$chitti" "claude --agent chitti" >/dev/null
 
 herdr pane focus --pane "$design" --direction left >/dev/null 2>&1 || true

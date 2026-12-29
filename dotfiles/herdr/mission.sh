@@ -1,6 +1,6 @@
 #!/bin/sh
 # Bound to ctrl+b i in config.toml: opens a "Mission Control" tab in the current
-# workspace with Chitti, your lead (claude --agent lead), full width.
+# workspace with Chitti, your lead (claude --agent chitti), full width.
 # Its subagents show live under the prompt; /tasks opens any one of them.
 # If the tab is already open, ctrl+b i jumps to it.
 set -eu
@@ -20,4 +20,4 @@ dir=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || echo "$HOME/code")
 
 chitti=$(herdr tab create --workspace "$ws" --cwd "$dir" --label "Mission Control" --focus | jq -r '.result.root_pane.pane_id')
 herdr pane rename "$chitti" chitti >/dev/null
-herdr pane run "$chitti" "claude --agent lead" >/dev/null
+herdr pane run "$chitti" "claude --agent chitti" >/dev/null

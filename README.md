@@ -22,7 +22,7 @@ To see if a tool replaced a link with a copy:
 claude/              Claude Code: how it works with me
   CLAUDE.md          my rules for every project
   skills/            /rfc, /split-rfc, /correct
-  agents/            lead (Chitti), designer (Sana), thinker (Nila), reviewer, rfc-critic
+  agents/            chitti (lead), sana (designer), nila (thinker), reviewer, rfc-critic
   mods/              spell-fix, solarized-rows
   settings.json      theme, status line, mods
   statusline.sh      powerline status line
@@ -48,12 +48,12 @@ In herdr, `ctrl+b f` opens a repo's workspace with two tabs: `ctrl+1` Workshop (
 
 ## Your lead
 
-`lead` is the one agent you talk to about running work. It opens with a short board
+`chitti` is the one agent you talk to about running work. It opens with a short board
 (needs you, running, next) and asks one thing at a time. Inside a repo it leads that
 project; in `~/code` it leads all of them.
 
 ```
-claude --agent lead
+claude --agent chitti
 ```
 
 ## New repo

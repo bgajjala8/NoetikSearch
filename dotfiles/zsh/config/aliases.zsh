@@ -4,4 +4,4 @@ alias ll='ls -lh'
 alias lla='ls -lAh'
 
 # Nila, my thinking partner and second brain (private repo ~/code/brain)
-alias nila='cd ~/code/brain && claude --agent thinker'
+alias nila='cd ~/code/brain && claude --agent nila'
