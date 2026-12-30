@@ -31,6 +31,7 @@ I have ADHD and dyslexia.
 - Ticket PRs into the long-lived branch: you may merge them yourself once CI is green AND `/code-review` comes back clean (fix findings first; if something can't be fixed cleanly, stop and ask me). Use merge commits (`gh pr merge --merge`), in stack order. Then retarget the next stacked PR to the long-lived branch, and only then delete the merged branch (deleting a PR's base branch closes that PR).
 - Never merge into `main`. I review and merge milestones to `main`.
 - Never push to `main` unless I say so for that change.
+- After I merge a PR on GitHub, pull it into the main checkout yourself (`git pull --ff-only`); don't ask me to. In `noetik`, also run `./install.sh`. If local changes block the pull, leave them alone and tell me.
 - Small commits, each one builds and passes tests.
 - Conventional Commits: `type(scope): summary` (feat, fix, test, docs, chore, ci, refactor, perf), a short body saying what and why, and `Refs #N` / `Closes #N` for the ticket.
 
