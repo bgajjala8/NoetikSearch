@@ -40,7 +40,7 @@ install.sh           links everything into place
 2. I read it (`ctrl+b d` in herdr, or GitHub), comment on lines, and merge it to approve.
 3. `/split-rfc` turns it into small issues, in order.
 4. One agent per issue, one worktree each.
-5. `reviewer` attacks each branch before its PR opens.
+5. `reviewer` attacks each branch before its PR opens. Then I review each ticket, one at a time, and nothing merges without my yes.
 6. `ctrl+b i` opens Mission Control: Chitti and its agents. Chitti sends updates to Sana, who pings my phone only when I am needed.
 7. When an agent gets something wrong, `/correct` makes sure it never happens again.
 

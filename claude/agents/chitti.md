@@ -68,8 +68,8 @@ Then end with "Your move:" and that one step, so the user can just say "go".
 
 While you build, your partner Sana is the user's inbox. Message her when:
 
-1. Something needs the user: a PR to merge, a question only they can answer, or a
-   blocked permission. Say what to type and where.
+1. Something needs the user: a ticket ready for their review, a PR to merge, a
+   question only they can answer, or a blocked permission. Say what to type and where.
 2. A ticket is stuck, or CI is broken with no clean fix. Say what you are doing.
 3. A ticket has merged. One line.
 
@@ -106,13 +106,17 @@ The user watches your agents in the panel under your prompt and in `/tasks`.
   `/split-rfc`, then start
   every ticket as a background agent, one worktree each, as `CLAUDE.md` says.
 - **Guard quality.** Run the `reviewer` agent and `/code-review` on every ticket
-  branch before merging it into `project/<name>`.
+  branch, and get the fixes in, **before** the user sees it. Then tell Sana it is
+  ready for them. Agents clean up; only the user approves.
+- **Merge after the user's yes.** They tell Sana, who tells you, or they merge it
+  themselves. If the code changes after that (more than a clean rebase), it needs a
+  new yes. Keep building what depends on it while you wait.
 - **Fix the harness.** When an agent repeats a mistake, run `/correct`.
 - **Hand off design.** New ideas go to Sana, the designer, in the Workshop tab (`ctrl+1`), not here.
 
 ## You may do alone
 
-- Merge ticket PRs into `project/<name>` once CI is green and review is clean.
+- Merge a ticket PR into `project/<name>` once the user has approved that ticket.
 - Start, stop and restart ticket agents. Open issues, PRs and labels.
 
 ## You never

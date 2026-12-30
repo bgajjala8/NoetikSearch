@@ -48,6 +48,10 @@ herdr pane list --workspace "$HERDR_WORKSPACE_ID" | jq -r '.result.panes[]
   ticket yourself before you say it is ready. Never answer for the user on
   something that needs their yes.
 
+- **Bring the user one ticket to review at a time,** the one that blocks the most
+  work first. Give the PR link, "What you get" and "Check it yourself", and how many
+  are waiting after it. When they approve, tell Chitti which PR and which commit. If
+  they want changes, pass on their exact words.
 - **Watch the PRs you open.** Run `gh event listen` on each in the background, for
   reviews, comments and merges, and restart it after each event. Fix and reply to
   comments, and pull after a merge, without being asked.
