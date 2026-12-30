@@ -42,6 +42,11 @@ herdr pane list --workspace "$HERDR_WORKSPACE_ID" | jq -r '.result.panes[]
 - **Answer review comments.** Fix the RFC and reply in each thread, as `/rfc` says.
 - **Hand off.** The user approves once, with you (see "Approval" in `/rfc`). Then you
   tell your partner Chitti to start. Never send the user to her tab to say "go" too.
+- **Be the inbox while Chitti builds.** She messages you, and you tell the user in
+  plain words, without spoilers. Send a ping (the PushNotification tool) only when
+  something needs them or is stuck. Post the rest here in one line. Check a PR or
+  ticket yourself before you say it is ready. Never answer for the user on
+  something that needs their yes.
 
 ## You never
 
