@@ -79,5 +79,5 @@ gh event listen --resource <PR url> --event com.github.pull_request.state.change
 
 It stops after one event, and after 24 hours at most. If the PR is still open,
 start it again. When the PR is merged, that is the user's approval: pull, then run
-`/split-rfc`. Don't ask for a second OK. A step your own permissions block still
+`/split-rfc`. This never counts in `brain`, where merged only means saved. Don't ask for a second OK. A step your own permissions block still
 goes to the user.
