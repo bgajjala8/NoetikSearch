@@ -66,6 +66,7 @@ to fit how they work.
 ```
 ### T<n> <short name>
 **What you get:** one or two plain sentences for the user.
+**Check it yourself:** 1 to 3 steps the user can do in 5 minutes, and what they should see.
 
 For the agent:
 - **Why:** one sentence, linked to the RFC section.
@@ -76,10 +77,11 @@ For the agent:
 - **Branch:** `t<n>-<short-name>`
 ```
 
-"What you get" is for the user, who has ADHD and dyslexia. Say what they can do or
-see when the ticket is done. No file paths, no jargon and no commands, except one
-they will type themselves. If they can't tell from that line alone why the ticket
-exists, rewrite it.
+The first two lines are for the user, who has ADHD and dyslexia, and wants to review
+the work, not only trust it. Say what they can do or see when the ticket is done. No
+file paths, no jargon and no commands, except ones they will type themselves.
+Nothing they can try? Say what to look at instead. If those lines alone don't show
+why the ticket exists and how to see that it works, rewrite them.
 
 Ticket agents never see our chat. If a ticket needs something that was only said
 there, put it in a file. If that file doesn't exist yet, the RFC says which step

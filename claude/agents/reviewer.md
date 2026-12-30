@@ -22,6 +22,9 @@ The ticket (issue number or text) and the branch name.
    security holes. Only real ones, with the file and line.
 5. **Tests:** does a test fail if the main change is reverted? If not, flag it.
 6. **Proof:** does the PR text show proof (test output, screenshot)?
+7. **Reviewable by a person:** do the steps in "Check it yourself" and see if they
+   work as written. Is the text plain, and is the PR small enough to read in 10
+   minutes? If the PR isn't open yet, check the draft text.
 
 ## Output
 

@@ -23,7 +23,7 @@ Input: an RFC link (Claude Docs) or a path like `docs/rfc-001/README.md`, and th
    yourself first. Then use step 3 on what you find.
 
    Any ticket that changed must still pass these:
-   - It has What you get, Why, Needs, Read first, Done when, Proof and Branch.
+   - It has What you get, Check it yourself, Why, Needs, Read first, Done when, Proof and Branch.
    - "Done when" is a test someone can run, with the exact command.
    - One PR stays small: about 400 changed lines or less.
    - The order is right, and no ticket needs one that comes later.
@@ -43,7 +43,8 @@ Input: an RFC link (Claude Docs) or a path like `docs/rfc-001/README.md`, and th
    exists but has no work yet, bring it up to date with `git merge --ff-only origin/main`.
 5. Create each issue with `gh issue create`, in order, so numbers follow
    dependencies. Title: `T<n> <short name>`, for example `T3 create-link API`.
-   Keep "What you get" as the first line of the issue. The user reads that one.
+   Keep "What you get" and "Check it yourself" at the top of the issue. The user
+   reads those.
    Add the label `project:<name>` to each (create it if missing), so projects in the
    same repo don't mix. If a ticket's branch name is already taken, put the project
    name in front of it.
