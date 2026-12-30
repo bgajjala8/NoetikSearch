@@ -41,7 +41,7 @@ Uses Ghostty's own palette and background (`theme = "terminal"`). Every key star
 
 | Key | Does |
 | --- | --- |
-| `f` | Workspace for the current repo (or pick one): tab 1 Workshop (Sana + RFCs), tab 2 Mission Control (Chitti) |
+| `f` | Pick or start a project in the current repo. Each one gets its own workspace: tab 1 Workshop (Sana + RFCs), tab 2 Mission Control (Chitti) |
 | `d` | Pop up the current repo's RFCs in Glow. `q` closes it |
 | `i` | Mission Control tab: Chitti, your lead. Its agents show under the prompt; `/tasks` opens one |
 | `h` `j` `k` `l` | Move between panes |

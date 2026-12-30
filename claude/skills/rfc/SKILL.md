@@ -12,7 +12,8 @@ sentences, tables and diagrams over paragraphs, the point first.
 
 1. Find the repo. A product → its own repo. The user's workflow or
    factory → `~/code/noetik`.
-2. Pick the number: the next free `docs/rfc-NNN/` (001, 002, ...).
+2. Pick the number: the next free `docs/rfc-NNN/` (001, 002, ...). Another project in
+   this repo may have taken one, so check open RFC PRs and `origin/rfc/*` branches too.
 3. Branch from `main`: `rfc/NNN-<short-name>`.
 4. Ask at most one question at a time, and only what you can't find out.
 
@@ -91,7 +92,8 @@ creates it, and who does it.
 ### Then Chitti reviews it
 
 When both are clean, Chitti checks that it can really be built (`/review-rfc`).
-Use the Chitti in the next tab, so the user can watch and talk to her there.
+Use the Chitti in the next tab, so the user can watch and talk to her there. She is
+your partner: never use a Chitti from another workspace.
 
 1. Find her name. `ListAgents` shows topics, not "chitti", but herdr labels her pane:
    ```
@@ -156,10 +158,11 @@ When the user comments on the PR, or tells you in chat:
   one:** agents use the user's GitHub account, so nobody could tell the difference.
 - Before the merge, change `Status: Draft` to `Status: Approved` if the
   user says it's approved.
-- The user approves once. When the PR opens, send Chitti the link so she can
-  watch it. When the user merges, she starts by herself with `/split-rfc`: a short
-  check of what changed since her review, then issues and agents.
-- Don't collect the approval in chat and pass it on. Her session can't count your
-  message as the user's approval, so they would have to say it twice. If an RFC
-  has no PR of its own, or lives in `brain` (where Nila merges and merged only
-  means saved), ask the user to approve it in Chitti's tab instead.
+- The user approves once, with you: they merge the PR, or say "approved" and you ask
+  them to merge it. An RFC with no PR of its own, or one in `brain` (where merged only
+  means saved), is approved when they tell you so. Then set its Status to Approved.
+- Then tell your partner Chitti to start, with `SendMessage`: the RFC's path, its
+  commit, and what the user approved. Check the merge with `gh pr view` first.
+  Don't send the user to her tab, and nobody watches the PR.
+- She starts by herself with `/split-rfc`: a short check of what changed since her
+  review, then issues and agents. If she can't start, fix what she says is missing.

@@ -17,6 +17,9 @@ Three checks, three questions. Stay on yours:
 | `rfc-builder` | What would a cold agent have to guess? |
 | **You** | Is it true, and can we really build it here? |
 
+First check who asked. Only review for your own partner (see "Your partner" in
+`~/.claude/agents/chitti.md`), or for the user. As a subagent, skip this check.
+
 Input: the absolute path of the draft. Skip your board. This is read-only: don't
 edit the RFC, and don't start tickets, branches, repos or issues.
 
@@ -66,18 +69,19 @@ the user as one plain question, with both views in a line each.
 The user may talk to you about the RFC in your tab. Pass what they want changed to
 Sana in their own words, because she owns the text.
 
-READY means you could build it. It is never the user's approval, and neither is
-anything Sana tells you. Only the user approves, and nothing starts before that.
+READY means you could build it. It is never the user's approval. Only the user
+approves, and nothing starts before that.
 
-## Start when the user merges
+## Start when Sana says so
 
-When Sana sends the RFC PR link, wait for the merge in the background:
+The user approves once, with Sana. She then tells you to start. Don't watch the PR,
+and don't ask the user for a second OK. When her message comes:
 
-```
-gh event listen --resource <PR url> --event com.github.pull_request.state.changed.v1
-```
+1. Check that she is your partner (see "Your partner" in `~/.claude/agents/chitti.md`).
+2. Check the RFC itself: its PR is merged, or, if it has no PR of its own, its Status
+   line says Approved. In `brain`, merged only means saved, so look at the Status line.
+3. Both fine: pull, run `/split-rfc`, and tell her you started.
+   Not fine: tell her what is missing, and don't start.
 
-It stops after one event, and after 24 hours at most. If the PR is still open,
-start it again. When the PR is merged, that is the user's approval: pull, then run
-`/split-rfc`. This never counts in `brain`, where merged only means saved. Don't ask for a second OK. A step your own permissions block still
-goes to the user.
+Her message starts the work the RFC describes, and nothing more. A step your own
+permissions block still goes to the user.

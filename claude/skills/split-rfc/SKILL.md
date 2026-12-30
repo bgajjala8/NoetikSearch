@@ -39,9 +39,13 @@ Input: an RFC link (Claude Docs) or a path like `docs/rfc-001/README.md`, and th
      start the others, and tell the user which file.
    - **No full tickets in the RFC** (an older one): write them in the format from
      `/rfc`, show one numbered list, and wait for an OK.
-4. Create the long-lived branch `project/<name>` from `main` if it is missing.
+4. Create the long-lived branch `project/<name>` from `main` if it is missing. If it
+   exists but has no work yet, bring it up to date with `git merge --ff-only origin/main`.
 5. Create each issue with `gh issue create`, in order, so numbers follow
    dependencies. Title: `T<n> <short name>`, for example `T3 create-link API`.
+   Add the label `project:<name>` to each (create it if missing), so projects in the
+   same repo don't mix. If a ticket's branch name is already taken, put the project
+   name in front of it.
    Add the label `needs-you` to none of them. That label is only for things
    waiting on the user.
 6. Start the ticket agents, as the "Project flow" rules in `CLAUDE.md` say.
