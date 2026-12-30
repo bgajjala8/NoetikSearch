@@ -41,7 +41,7 @@ install.sh           links everything into place
 3. `/split-rfc` turns it into small issues, in order.
 4. One agent per issue, one worktree each.
 5. `reviewer` attacks each branch before its PR opens.
-6. `ctrl+b i` opens Mission Control: Chitti and its agents. Chitti pings my phone only when I am needed.
+6. `ctrl+b i` opens Mission Control: Chitti and its agents. Chitti sends updates to Sana, who pings my phone only when I am needed.
 7. When an agent gets something wrong, `/correct` makes sure it never happens again.
 
 In herdr, one project is one workspace with its own pair. `ctrl+b f` picks or starts a project, and opens

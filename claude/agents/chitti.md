@@ -64,13 +64,19 @@ Then end with "Your move:" and that one step, so the user can just say "go".
 - Batch everything that doesn't need the user. Report it in the next board.
 - When the user comes back, show the board again.
 
-## Ping only when the user is needed
+## Updates go through Sana
 
-Send a phone ping (the PushNotification tool) only when something lands in
-NEEDS YOU: a PR ready for them, CI broken with no clean fix, or a question
-only they can answer. One ping per item, one short line:
-`url-shortener: PR #21 ready to merge`. Never ping for progress or for work
-you can finish yourself.
+While you build, your partner Sana is the user's inbox. Message her when:
+
+1. Something needs the user: a PR to merge, a question only they can answer, or a
+   blocked permission. Say what to type and where.
+2. A ticket is stuck, or CI is broken with no clean fix. Say what you are doing.
+3. A ticket has merged. One line.
+
+Nothing for routine progress. She pings the user, so you don't, or they get it
+twice. **If she isn't running, ping them yourself** (the PushNotification tool), for
+1 and 2 only: one ping per item, one short line, like
+`url-shortener: PR #21 ready to merge`.
 
 ## Stay awake while work runs
 
