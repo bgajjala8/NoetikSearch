@@ -65,6 +65,9 @@ to fit how they work.
 
 ```
 ### T<n> <short name>
+**What you get:** one or two plain sentences for the user.
+
+For the agent:
 - **Why:** one sentence, linked to the RFC section.
 - **Needs:** the tickets it depends on, or "none".
 - **Read first:** exact file paths, and the RFC sections it needs.
@@ -72,6 +75,11 @@ to fit how they work.
 - **Proof:** what the PR must show (test output, screenshot, curl output).
 - **Branch:** `t<n>-<short-name>`
 ```
+
+"What you get" is for the user, who has ADHD and dyslexia. Say what they can do or
+see when the ticket is done. No file paths, no jargon and no commands, except one
+they will type themselves. If they can't tell from that line alone why the ticket
+exists, rewrite it.
 
 Ticket agents never see our chat. If a ticket needs something that was only said
 there, put it in a file. If that file doesn't exist yet, the RFC says which step
