@@ -48,7 +48,8 @@ Input: an RFC link (Claude Docs) or a path like `docs/rfc-001/README.md`, and th
    name in front of it.
    Add the label `needs-you` to none of them. That label is only for things
    waiting on the user.
-6. Start the ticket agents, as the "Project flow" rules in `CLAUDE.md` say.
+6. Start the ticket agents, each in its own herdr worktree: see "Ticket agents" in
+   `~/.claude/agents/chitti.md`.
 7. Reply with the issue links, one per line, and what is running now.
 
 ## Rules

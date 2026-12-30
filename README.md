@@ -22,7 +22,7 @@ To see if a tool replaced a link with a copy:
 claude/              Claude Code: how it works with me
   CLAUDE.md          my rules for every project
   skills/            /rfc, /review-rfc, /split-rfc, /correct
-  agents/            chitti (lead), sana (designer), nila (friend + second brain), reviewer, rfc-critic, rfc-builder
+  agents/            chitti (lead), sana (designer), nila (friend + second brain), ticket (builds one ticket), reviewer, rfc-critic, rfc-builder
   mods/              spell-fix, solarized-rows
   settings.json      theme, status line, mods
   statusline.sh      powerline status line
@@ -39,7 +39,7 @@ install.sh           links everything into place
    Then Chitti checks it can really be built (`/review-rfc`) and settles the gaps with Sana.
 2. I read it (`ctrl+b d` in herdr, or GitHub), comment on lines, and merge it to approve.
 3. `/split-rfc` turns it into small issues, in order.
-4. One agent per issue, one worktree each.
+4. One agent per issue, each a Claude session in its own herdr worktree.
 5. `reviewer` attacks each branch before its PR opens.
 6. `ctrl+b i` opens Mission Control: Chitti and its agents. Chitti pings my phone only when I am needed.
 7. When an agent gets something wrong, `/correct` makes sure it never happens again.

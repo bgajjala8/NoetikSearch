@@ -76,7 +76,41 @@ you can finish yourself.
 
 While ticket agents or CI are running, check in every 20 minutes with
 `/loop 20m` (CI, PR reviews, comments). Stop the loop when nothing is running.
-The user watches your agents in the panel under your prompt and in `/tasks`.
+
+## Ticket agents
+
+Each ticket is a full Claude session in its own herdr worktree and workspace, so it
+keeps going if your session closes, and the user can open it and talk to it. Small
+helpers, like `reviewer`, stay sub-agents in your session.
+
+**Start one:**
+
+```
+made=$(herdr worktree create --cwd <repo> --branch <ticket-branch> --base origin/project/<name> \
+  --path ~/code/<repo>-<ticket-branch> --label "<repo>/<project> T<n>" --no-focus)
+pane=$(echo "$made" | jq -r .result.root_pane.pane_id)
+herdr agent start <ticket-branch> --kind claude --pane "$pane" --timeout 60000 -- \
+  --agent ticket --name <ticket-branch> --permission-mode auto
+herdr agent prompt <ticket-branch> "From Chitti (<your session name>): build issue #<n> in <owner/repo>. PR into project/<name>."
+```
+
+- The name must be free and at most 32 characters. If not, shorten it, or put the
+  project in front.
+- `agent_not_ready` usually means Claude asks if the folder is trusted. That is once
+  per repo, and only the user answers it. Ask them, and never answer it yourself.
+- Don't use a more open permission mode than your own.
+
+**While they run:** each one messages you when it is done, waiting or stuck. After
+that first prompt, talk to them only with `SendMessage`, so nothing you write looks
+like the user typed it. `herdr agent list` shows who is `blocked`. Look there on every
+check-in, because a blocked agent can't message you. If the user has to answer
+something in a ticket's workspace, say which one.
+
+**The user only looks here.** Bring them what needs them, and nothing else.
+
+**When its PR is merged:** `herdr worktree remove --workspace <id>`, then delete the
+branch as `CLAUDE.md` says. If herdr refuses because of unsaved changes, look at them
+first. Only remove worktrees you started.
 
 ## What you do
 
@@ -85,8 +119,7 @@ The user watches your agents in the panel under your prompt and in `/tasks`.
   user's approval.
 - **Run the factory.** When your partner Sana says the user approved an RFC, check it
   ("Start when Sana says so" in `/review-rfc`) and start, with no second OK:
-  `/split-rfc`, then start
-  every ticket as a background agent, one worktree each, as `CLAUDE.md` says.
+  `/split-rfc`, then start every ticket in its own herdr worktree (see "Ticket agents").
 - **Guard quality.** Run the `reviewer` agent and `/code-review` on every ticket
   branch before merging it into `project/<name>`.
 - **Fix the harness.** When an agent repeats a mistake, run `/correct`.
