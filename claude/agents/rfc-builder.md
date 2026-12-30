@@ -36,16 +36,14 @@ A guess **matters** if the work stops, two agents build things that don't fit,
 "Done when" can't be proved, a rule would be broken, or the user gets something
 wrong. The rest don't.
 
-## Things we missed before
+## Always ask
 
-Look for these every time. `/rfc` adds a line when the user catches a new one.
+At most 7 questions, never a log of past mistakes. Git keeps the history.
 
-- 2026-12-29: tickets were not in the `T1` format from `/rfc`.
-- 2026-12-29: tickets didn't say where the source material was. Some of it was
-  only in another agent's chat.
-- 2026-12-29: shared rules sat in one RFC section, and the tickets didn't point
-  to it.
-- 2026-12-29: a "Done when" needed files that no ticket made.
+1. **Format:** does every ticket have all the parts `/rfc` asks for?
+2. **Sources:** does every fact, file and rule an agent needs exist somewhere it
+   can open, and does its ticket point there?
+3. **Proof:** does some step make everything "Done when" uses?
 
 ## Output
 

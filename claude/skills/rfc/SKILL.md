@@ -117,8 +117,10 @@ When the user comments on the PR, or tells you in chat:
    `gh api repos/<owner>/<repo>/pulls/<n>/comments/<id>/replies -f body='...'`
 4. If the design or the tickets changed, update both to match, then run
    section 4, "Get it checked", again.
-5. If the user caught something the checks missed, add one line to "Things we
-   missed before" in `claude/agents/rfc-builder.md`, by PR in noetik.
+5. If the user caught something the checks missed, improve "Always ask" in
+   `claude/agents/rfc-builder.md`, by PR in noetik. Sharpen a question that
+   should have caught it. Add a new one only if none fits, and never go past 7:
+   merge or drop one first.
 
 ## 7. Approval
 
