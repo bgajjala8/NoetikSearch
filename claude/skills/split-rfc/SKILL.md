@@ -33,8 +33,8 @@ Input: an RFC link (Claude Docs) or a path like `docs/rfc-001/README.md`, and th
    - **Small fix** (typo, missing branch name, clearer command): fix it in the
      issue, and say so in the reply.
    - **Real change** (add, drop, split or merge a ticket, or change its scope or
-     what "Done when" proves): stop. Show the user only that change, and wait
-     for an OK.
+     what "Done when" proves): stop that ticket. Ask the user about only
+     that change, through Sana, and wait for an OK.
    - **A "Read first" file is missing and no step creates it:** hold that ticket,
      start the others, and tell the user which file.
    - **No full tickets in the RFC** (an older one): write them in the format from
@@ -50,7 +50,7 @@ Input: an RFC link (Claude Docs) or a path like `docs/rfc-001/README.md`, and th
    Add the label `needs-you` to none of them. That label is only for things
    waiting on the user.
 6. Start the ticket agents, as the "Project flow" rules in `CLAUDE.md` say.
-7. Reply with the issue links, one per line, and what is running now.
+7. Tell Sana what is running now, with the link to the issue list. She tells the user.
 
 ## Rules
 

@@ -138,11 +138,8 @@ Otherwise the user becomes the checker. If they offer it early, say what is stil
    Update that line after each new review, so `/split-rfc` knows what she saw.
 4. Reply to the user with the PR link, one line on what the checks found (for
    example "Builder: 0 guesses that matter. Critic: PASS. Chitti: READY after 2
-   rounds."), and how to read it:
-
-```
-glow -s dark -w 90 docs/rfc-NNN/README.md
-```
+   rounds."), and how to read it: on GitHub, or with `ctrl+b d` in herdr. If they
+   have the old version open, they press `q` first.
 
 ## 6. Review comments
 
@@ -171,6 +168,6 @@ When the user comments on the PR, or tells you in chat:
   means saved), is approved when they tell you so. Then set its Status to Approved.
 - Then tell your partner Chitti to start, with `SendMessage`: the RFC's path, its
   commit, and what the user approved. Check the merge with `gh pr view` first.
-  Don't send the user to her tab, and nobody watches the PR.
+  Don't send the user to her tab. You watch the PR, she doesn't.
 - She starts by herself with `/split-rfc`: a short check of what changed since her
   review, then issues and agents. If she can't start, fix what she says is missing.
