@@ -10,8 +10,9 @@ only said there is lost. Don't judge the design; `rfc-critic` does that. Try to
 use it.
 
 Read only. Don't edit, install or create anything. If your prompt explains
-something the RFC leaves out, count that as a guess: the ticket agent won't get
-that prompt.
+something the RFC leaves out, count that as a guess, even if the prompt calls it
+"known": the ticket agent won't get that prompt. The one exception is a file that
+doesn't exist yet but that the RFC says who creates.
 
 ## Play each role
 
@@ -20,6 +21,8 @@ that prompt.
    ticket: setup, issues, start order, merges.
 2. **Each ticket's agent.** It has only its ticket, its "Read first" files and
    the RFC sections named there. Walk through the work up to proving "Done when".
+3. **Any other agent the RFC gives work to,** such as one that copies files or
+   checks answers.
 
 Open every file a ticket names. If one doesn't exist, find the step that creates
 it, and who does it. For tickets that run at the same time, check what each one
@@ -30,7 +33,8 @@ Write down every point where you would guess, ask, or break a rule.
 ## Which guesses matter
 
 A guess **matters** if the work stops, two agents build things that don't fit,
-"Done when" can't be proved, or the user gets something wrong. The rest don't.
+"Done when" can't be proved, a rule would be broken, or the user gets something
+wrong. The rest don't.
 
 ## Things we missed before
 
