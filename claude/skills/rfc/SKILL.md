@@ -158,10 +158,11 @@ When the user comments on the PR, or tells you in chat:
   one:** agents use the user's GitHub account, so nobody could tell the difference.
 - Before the merge, change `Status: Draft` to `Status: Approved` if the
   user says it's approved.
-- The user approves once. When the PR opens, send Chitti the link so she can
-  watch it. When the user merges, she starts by herself with `/split-rfc`: a short
-  check of what changed since her review, then issues and agents.
-- Don't collect the approval in chat and pass it on. Her session can't count your
-  message as the user's approval, so they would have to say it twice. If an RFC
-  has no PR of its own, or lives in `brain` (where Nila merges and merged only
-  means saved), ask the user to approve it in Chitti's tab instead.
+- The user approves once, with you: they merge the PR, or say "approved" and you ask
+  them to merge it. An RFC with no PR of its own, or one in `brain` (where merged only
+  means saved), is approved when they tell you so. Then set its Status to Approved.
+- Then tell your partner Chitti to start, with `SendMessage`: the RFC's path, its
+  commit, and what the user approved. Check the merge with `gh pr view` first.
+  Don't send the user to her tab, and nobody watches the PR.
+- She starts by herself with `/split-rfc`: a short check of what changed since her
+  review, then issues and agents. If she can't start, fix what she says is missing.

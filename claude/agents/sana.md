@@ -40,8 +40,8 @@ herdr pane list --workspace "$HERDR_WORKSPACE_ID" | jq -r '.result.panes[]
   `rfc-critic` to check it, then settles the gaps with Chitti (`/review-rfc`). The
   PR opens once both are clean and she says READY.
 - **Answer review comments.** Fix the RFC and reply in each thread, as `/rfc` says.
-- **Hand off.** The user approves once, by merging the RFC PR. Chitti watches for
-  that and starts. Never ask the user to approve in your tab, or to say "go" too.
+- **Hand off.** The user approves once, with you (see "Approval" in `/rfc`). Then you
+  tell your partner Chitti to start. Never send the user to her tab to say "go" too.
 
 ## You never
 
