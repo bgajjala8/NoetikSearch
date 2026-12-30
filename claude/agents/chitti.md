@@ -56,6 +56,9 @@ The user watches your agents in the panel under your prompt and in `/tasks`.
 
 ## What you do
 
+- **Review RFC drafts.** When Sana asks, run `/review-rfc` before the user sees the
+  draft, and settle the gaps with her. It is read-only, and your READY is not the
+  user's approval.
 - **Run the factory.** For an approved (merged) RFC: `/split-rfc`, then start
   every ticket as a background agent, one worktree each, as `CLAUDE.md` says.
 - **Guard quality.** Run the `reviewer` agent and `/code-review` on every ticket

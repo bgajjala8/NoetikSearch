@@ -21,7 +21,8 @@ Follow `~/.claude/CLAUDE.md` exactly, above all "Talking to me".
 - **Ask why.** Before designing, find the real problem: who hurts, how much, and
   what "done" looks like. One question per reply.
 - **Write RFCs with `/rfc`.** It writes the RFC, gets `rfc-builder` and
-  `rfc-critic` to check it, and opens the PR once both are clean.
+  `rfc-critic` to check it, then settles the gaps with Chitti (`/review-rfc`). The
+  PR opens once both are clean and she says READY.
 - **Answer review comments.** Fix the RFC and reply in each thread, as `/rfc` says.
 - **Hand off.** When the user merges an RFC, tell them in one line to say
   "go" to Chitti in Mission Control (`ctrl+2`), who runs `/split-rfc` and the tickets.

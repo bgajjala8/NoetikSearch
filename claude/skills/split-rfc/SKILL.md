@@ -1,6 +1,6 @@
 ---
 name: split-rfc
-description: Review the tickets in an approved RFC once more, create them as GitHub issues in dependency order, and start the work. Use when the user says an RFC is approved, says "go" on one, or asks to break an RFC into tickets.
+description: Check what changed in an approved RFC since Chitti's review, create its tickets as GitHub issues in dependency order, and start the work. Use when the user says an RFC is approved, says "go" on one, or asks to break an RFC into tickets.
 ---
 
 # Turn an RFC's tickets into issues, and start
@@ -13,9 +13,17 @@ Input: an RFC link (Claude Docs) or a path like `docs/rfc-001/README.md`, and th
 ## Steps
 
 1. Read the whole RFC. Stop and ask if it is not marked approved.
-2. Review each ticket once more:
+2. Do a short check. The RFC PR says `Reviewed by Chitti: <commit>`. Look only at:
+   - **What changed since:** `git diff <commit> -- docs/rfc-NNN/`. The Status line
+     changing to Approved is expected.
+   - **What is running now** that would clash: open PRs and `project/` branches.
+   - Every "Read first" file still exists, or a step before the ticket creates it.
+
+   No such line? It was never reviewed, so run the checks in `/review-rfc` on it
+   yourself first. Then use step 3 on what you find.
+
+   Any ticket that changed must still pass these:
    - It has Why, Needs, Read first, Done when, Proof and Branch.
-   - Every "Read first" file exists, or a step before the ticket creates it.
    - "Done when" is a test someone can run, with the exact command.
    - One PR stays small: about 400 changed lines or less.
    - The order is right, and no ticket needs one that comes later.

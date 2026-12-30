@@ -1,6 +1,6 @@
 ---
 name: rfc
-description: Write or revise an RFC (HashiCorp style) as a Markdown PR in the project repo, get it checked by the rfc-builder and rfc-critic agents, then answer the user's review comments. Use when the user wants to design something new, asks for an RFC, or comments on an open RFC PR.
+description: Write or revise an RFC (HashiCorp style) as a Markdown PR in the project repo, get it checked by the rfc-builder and rfc-critic agents and reviewed by Chitti, then answer the user's review comments. Use when the user wants to design something new, asks for an RFC, or comments on an open RFC PR.
 ---
 
 # Write an RFC as a PR
@@ -88,19 +88,47 @@ creates it, and who does it.
    RFC stops noticing its gaps. Stop when it has 0 guesses that matter and the
    critic says PASS.
 
+### Then Chitti reviews it
+
+When both are clean, Chitti checks that it can really be built (`/review-rfc`).
+Use the Chitti in the next tab, so the user can watch and talk to her there.
+
+1. Find her name. `ListAgents` shows topics, not "chitti", but herdr labels her pane:
+   ```
+   herdr pane list | jq -r --arg ws "$HERDR_WORKSPACE_ID" '.result.panes[]
+     | select(.workspace_id == $ws and .label == "chitti") | .terminal_title_stripped'
+   ```
+2. **One name, and `ListAgents` lists it:** send her the absolute path with
+   `SendMessage`, ask for `/review-rfc`, and set `notify_when_idle: true`.
+   **Otherwise, or if the message is held or she goes idle without answering:**
+   don't guess. Run the
+   `chitti` agent as a subagent: "Review only. Skip the board. Follow
+   `~/.claude/skills/review-rfc/SKILL.md` on <path>." Later rounds go to that
+   same subagent. Tell the user you did this.
+3. Fix each finding, or tell her why not. At most 3 rounds, until she says READY.
+4. If her fixes changed the design or the tickets, run a new `rfc-builder` and
+   the critic once more. Go back to her only if that changes what she reviewed.
+5. Still disagree after 3 rounds? Ask the user one plain question, with both
+   views in a line each.
+
+Her READY is not the user's approval. Never pass it on as one.
+
+### Before you ask the user
+
 If a guess needs the user's decision, ask that one question.
-**Don't ask for approval before both checks are clean.** Otherwise the user
-becomes the checker. If they offer it early, say what is still open.
+**Don't ask for approval before both checks are clean and Chitti says READY.**
+Otherwise the user becomes the checker. If they offer it early, say what is still open.
 
 ## 5. Open the PR
 
 1. Commit: `docs(rfc): RFC-NNN <title>`.
 2. Push and open a PR into `main`, titled `RFC-NNN: <title>`, with labels
    `rfc` and `needs-you` (create the labels if missing).
-3. PR body: the Summary, then the open questions.
+3. PR body: the Summary, the open questions, then `Reviewed by Chitti: <commit>`.
+   Update that line after each new review, so `/split-rfc` knows what she saw.
 4. Reply to the user with the PR link, one line on what the checks found (for
-   example "Builder: 0 guesses that matter after 2 rounds. Critic: PASS."), and
-   how to read it:
+   example "Builder: 0 guesses that matter. Critic: PASS. Chitti: READY after 2
+   rounds."), and how to read it:
 
 ```
 glow -s dark -w 90 docs/rfc-NNN/README.md
@@ -126,4 +154,4 @@ When the user comments on the PR, or tells you in chat:
 - Before the merge, change `Status: Draft` to `Status: Approved` if the
   user says it's approved.
 - After the merge, tell the user to say "go" to Chitti. She runs `/split-rfc`:
-  one last review of the tickets, then issues and agents.
+  a short check of what changed since her review, then issues and agents.
