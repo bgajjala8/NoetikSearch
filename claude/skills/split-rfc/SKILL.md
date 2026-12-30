@@ -1,36 +1,44 @@
 ---
 name: split-rfc
-description: Turn an approved RFC into small GitHub issues in dependency order, each with a "Done when" test. Use when the user says an RFC is approved, or asks to break an RFC into tickets.
+description: Review the tickets in an approved RFC once more, create them as GitHub issues in dependency order, and start the work. Use when the user says an RFC is approved, says "go" on one, or asks to break an RFC into tickets.
 ---
 
-# Split an RFC into tickets
+# Turn an RFC's tickets into issues, and start
+
+The designer already wrote the tickets (T1, T2, ...) in the RFC, and the user
+approved them with it. Don't write them again, and don't ask for a second OK.
 
 Input: an RFC link (Claude Docs) or a path like `docs/rfc-001/README.md`, and the repo.
 
 ## Steps
 
 1. Read the whole RFC. Stop and ask if it is not marked approved.
-2. List the work in this order: database → API → validation → load tests.
-3. Cut each piece until one PR stays small: about 400 changed lines or less,
-   readable in 10 minutes.
-4. For each ticket write:
-   - **Title:** `T<n> <short name>`, for example `T3 create-link API`.
-   - **Why:** one sentence, linked to the RFC section.
-   - **Needs:** the tickets it depends on, or "none".
-   - **Done when:** a test someone can run, with the exact command.
-   - **Proof:** what the PR must show (test output, screenshot, curl output).
-   - **Branch:** `t<n>-<short-name>`.
-5. Show the ticket list to the user as one numbered list. Wait for an OK.
-6. After the OK:
-   - Create the long-lived branch `project/<name>` from `main` if it is missing.
-   - Create each issue with `gh issue create`, in order, so numbers follow
-     dependencies.
-   - Add the label `needs-you` to none of them. That label is only for things
-     waiting on the user.
-7. Reply with the issue links, one per line, and which tickets can start now.
+2. Review each ticket once more:
+   - It has Why, Needs, Done when, Proof and Branch.
+   - "Done when" is a test someone can run, with the exact command.
+   - One PR stays small: about 400 changed lines or less.
+   - The order is right, and no ticket needs one that comes later.
+   - It traces back to a line in the RFC.
+3. Decide:
+   - **All good:** go on. Don't wait.
+   - **Small fix** (typo, missing branch name, clearer command): fix it in the
+     issue, and say so in the reply.
+   - **Real change** (add, drop, split or merge a ticket, or change its scope or
+     what "Done when" proves): stop. Show the user only that change, and wait
+     for an OK.
+   - **No full tickets in the RFC** (an older one): write them in the format from
+     `/rfc`, show one numbered list, and wait for an OK.
+4. Create the long-lived branch `project/<name>` from `main` if it is missing.
+5. Create each issue with `gh issue create`, in order, so numbers follow
+   dependencies. Title: `T<n> <short name>`, for example `T3 create-link API`.
+   Add the label `needs-you` to none of them. That label is only for things
+   waiting on the user.
+6. Start the ticket agents, as the "Project flow" rules in `CLAUDE.md` say.
+7. Reply with the issue links, one per line, and what is running now.
 
 ## Rules
 
 - No ticket without a "Done when" test.
-- A ticket that can't be tested alone is too big or cut wrong. Recut it.
+- A ticket that can't be tested alone is too big or cut wrong. That is a real
+  change, so ask.
 - Don't invent scope. Everything traces back to a line in the RFC.

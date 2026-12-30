@@ -35,7 +35,7 @@ Status: Draft · Author: <user> · <date>
 ## Non-goals      what this will not do
 ## Design         Mermaid diagram + short sections
 ## Alternatives   table: option · good · bad · verdict
-## Rollout        tickets in dependency order, each with "Done when"
+## Rollout        full tickets, T1, T2, ... (see "Write the tickets")
 ## Open questions - [ ] checklist
 ## Sources        every link used
 ```
@@ -47,6 +47,25 @@ Writing rules:
 - Compare things in a table. Show flows, architecture and timelines as
   Mermaid (`flowchart`, `sequenceDiagram`, `gantt`).
 - Every ticket has a "Done when" with a command someone can run.
+
+### Write the tickets
+
+The designer writes the full tickets, in every RFC, and keeps them in step with
+the design as it changes. Approving the RFC approves the tickets.
+
+1. Order them by dependency: database → API → validation → load tests.
+2. Cut each piece until one PR stays small: about 400 changed lines or less,
+   readable in 10 minutes. It must be testable on its own.
+3. Write each one like this:
+
+```
+### T<n> <short name>
+- **Why:** one sentence, linked to the RFC section.
+- **Needs:** the tickets it depends on, or "none".
+- **Done when:** a test someone can run, with the exact command.
+- **Proof:** what the PR must show (test output, screenshot, curl output).
+- **Branch:** `t<n>-<short-name>`
+```
 
 ## 4. Get it attacked
 
@@ -74,11 +93,12 @@ When the user comments on the PR, or tells you in chat:
 2. Make each change. One commit per round: `docs(rfc): address review`.
 3. Reply in each thread with what changed, in one or two lines:
    `gh api repos/<owner>/<repo>/pulls/<n>/comments/<id>/replies -f body='...'`
-4. Run `rfc-critic` again if the design changed.
+4. If the design changed, update the tickets too, then run `rfc-critic` again.
 
 ## 7. Approval
 
 - Only the user merges the RFC PR. Merging means approved.
 - Before the merge, change `Status: Draft` to `Status: Approved` if the
   user says it's approved.
-- After the merge, suggest `/split-rfc` to make the tickets.
+- After the merge, tell the user to say "go" to Chitti. She runs `/split-rfc`:
+  one last review of the tickets, then issues and agents.
