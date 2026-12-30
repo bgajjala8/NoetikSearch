@@ -28,7 +28,7 @@ I have ADHD and dyslexia.
    - Start EVERY ticket at once, one sub-agent per ticket, named after the ticket branch (e.g. `t4-create-api`). A ticket whose dependencies aren't ready writes its skeleton and tests against a shared contract, waits, then rebases and finishes.
 
 ## Git
-- Ticket PRs into the long-lived branch: you may merge them yourself once CI is green AND `/code-review` comes back clean (fix findings first; if something can't be fixed cleanly, stop and ask me). Use merge commits (`gh pr merge --merge`), in stack order. Then retarget the next stacked PR to the long-lived branch, and only then delete the merged branch (deleting a PR's base branch closes that PR).
+- Ticket PRs into the long-lived branch: get CI green and `/code-review` clean first (fix findings; if something can't be fixed cleanly, stop and ask me). **Then I review it, and you merge only after I approve that ticket.** Work that builds on it can carry on while it waits. An RFC I approved can say otherwise. Use merge commits (`gh pr merge --merge`), in stack order. Then retarget the next stacked PR to the long-lived branch, and only then delete the merged branch (deleting a PR's base branch closes that PR).
 - Never merge into `main`. I review and merge milestones to `main`.
 - Never push to `main` unless I say so for that change.
 - After I merge a PR on GitHub, pull it into the main checkout yourself (`git pull --ff-only`); don't ask me to. In `noetik`, also run `./install.sh`. If local changes block the pull, leave them alone and tell me.
