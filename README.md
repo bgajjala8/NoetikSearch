@@ -22,7 +22,7 @@ To see if a tool replaced a link with a copy:
 claude/              Claude Code: how it works with me
   CLAUDE.md          my rules for every project
   skills/            /rfc, /split-rfc, /correct
-  agents/            chitti (lead), sana (designer), nila (friend + second brain), reviewer, rfc-critic
+  agents/            chitti (lead), sana (designer), nila (friend + second brain), reviewer, rfc-critic, rfc-builder
   mods/              spell-fix, solarized-rows
   settings.json      theme, status line, mods
   statusline.sh      powerline status line
@@ -35,7 +35,7 @@ install.sh           links everything into place
 
 ## The flow
 
-1. `/rfc` writes the RFC as a PR. `rfc-critic` attacks it first.
+1. `/rfc` writes the RFC as a PR. `rfc-builder` tries to build from it and `rfc-critic` attacks it first.
 2. I read it (`ctrl+b d` in herdr, or GitHub), comment on lines, and merge it to approve.
 3. `/split-rfc` turns it into small issues, in order.
 4. One agent per issue, one worktree each.

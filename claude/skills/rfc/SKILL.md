@@ -1,6 +1,6 @@
 ---
 name: rfc
-description: Write or revise an RFC (HashiCorp style) as a Markdown PR in the project repo, get it attacked by the rfc-critic agent, then answer the user's review comments. Use when the user wants to design something new, asks for an RFC, or comments on an open RFC PR.
+description: Write or revise an RFC (HashiCorp style) as a Markdown PR in the project repo, get it checked by the rfc-builder and rfc-critic agents, then answer the user's review comments. Use when the user wants to design something new, asks for an RFC, or comments on an open RFC PR.
 ---
 
 # Write an RFC as a PR
@@ -53,6 +53,10 @@ Writing rules:
 The designer writes the full tickets, in every RFC, and keeps them in step with
 the design as it changes. Approving the RFC approves the tickets.
 
+First read the rules of whoever gets the work next: `/split-rfc`,
+`~/.claude/agents/chitti.md` and "Project flow" in `CLAUDE.md`. The tickets have
+to fit how they work.
+
 1. Order them by dependency: database → API → validation → load tests.
 2. Cut each piece until one PR stays small: about 400 changed lines or less,
    readable in 10 minutes. It must be testable on its own.
@@ -62,15 +66,31 @@ the design as it changes. Approving the RFC approves the tickets.
 ### T<n> <short name>
 - **Why:** one sentence, linked to the RFC section.
 - **Needs:** the tickets it depends on, or "none".
+- **Read first:** exact file paths, and the RFC sections it needs.
 - **Done when:** a test someone can run, with the exact command.
 - **Proof:** what the PR must show (test output, screenshot, curl output).
 - **Branch:** `t<n>-<short-name>`
 ```
 
-## 4. Get it attacked
+Ticket agents never see our chat. If a ticket needs something that was only said
+there, put it in a file. If that file doesn't exist yet, the RFC says which step
+creates it, and who does it.
 
-Run the `rfc-critic` agent on the file. Fix every finding you agree with.
-For any you reject, add a line to Open questions. Repeat until it says PASS.
+## 4. Get it checked
+
+1. Run two agents on the file at the same time:
+   - `rfc-builder` tries to build from it, and lists what it had to guess.
+   - `rfc-critic` attacks the design.
+   Give them the path and nothing else. Explaining the RFC hides its gaps.
+2. Fix every guess that matters, and every critic finding you agree with. For
+   any finding you reject, add a line to Open questions.
+3. Repeat with a **new** `rfc-builder` each round, because one that has seen the
+   RFC stops noticing its gaps. Stop when it has 0 guesses that matter and the
+   critic says PASS.
+
+If a guess needs the user's decision, ask that one question.
+**Don't ask for approval before both checks are clean.** Otherwise the user
+becomes the checker. If they offer it early, say what is still open.
 
 ## 5. Open the PR
 
@@ -78,7 +98,9 @@ For any you reject, add a line to Open questions. Repeat until it says PASS.
 2. Push and open a PR into `main`, titled `RFC-NNN: <title>`, with labels
    `rfc` and `needs-you` (create the labels if missing).
 3. PR body: the Summary, then the open questions.
-4. Reply to the user with the PR link and how to read it:
+4. Reply to the user with the PR link, one line on what the checks found (for
+   example "Builder: 0 guesses that matter after 2 rounds. Critic: PASS."), and
+   how to read it:
 
 ```
 glow -s dark -w 90 docs/rfc-NNN/README.md
@@ -93,7 +115,10 @@ When the user comments on the PR, or tells you in chat:
 2. Make each change. One commit per round: `docs(rfc): address review`.
 3. Reply in each thread with what changed, in one or two lines:
    `gh api repos/<owner>/<repo>/pulls/<n>/comments/<id>/replies -f body='...'`
-4. If the design changed, update the tickets too, then run `rfc-critic` again.
+4. If the design or the tickets changed, update both to match, then run
+   section 4, "Get it checked", again.
+5. If the user caught something the checks missed, add one line to "Things we
+   missed before" in `claude/agents/rfc-builder.md`, by PR in noetik.
 
 ## 7. Approval
 

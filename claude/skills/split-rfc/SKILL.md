@@ -14,7 +14,8 @@ Input: an RFC link (Claude Docs) or a path like `docs/rfc-001/README.md`, and th
 
 1. Read the whole RFC. Stop and ask if it is not marked approved.
 2. Review each ticket once more:
-   - It has Why, Needs, Done when, Proof and Branch.
+   - It has Why, Needs, Read first, Done when, Proof and Branch.
+   - Every "Read first" file exists, or a step before the ticket creates it.
    - "Done when" is a test someone can run, with the exact command.
    - One PR stays small: about 400 changed lines or less.
    - The order is right, and no ticket needs one that comes later.
@@ -26,6 +27,8 @@ Input: an RFC link (Claude Docs) or a path like `docs/rfc-001/README.md`, and th
    - **Real change** (add, drop, split or merge a ticket, or change its scope or
      what "Done when" proves): stop. Show the user only that change, and wait
      for an OK.
+   - **A "Read first" file is missing and no step creates it:** hold that ticket,
+     start the others, and tell the user which file.
    - **No full tickets in the RFC** (an older one): write them in the format from
      `/rfc`, show one numbered list, and wait for an OK.
 4. Create the long-lived branch `project/<name>` from `main` if it is missing.
