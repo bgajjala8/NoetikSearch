@@ -33,7 +33,7 @@ Run the app: `<command>`
 
 1. The ticket's "Done when" test passes, and its output is in the PR.
 2. Tests, lint and type check pass.
-3. The PR follows `.github/pull_request_template.md`: proof first.
+3. The PR follows `.github/pull_request_template.md`: a person can review it in 10 minutes.
 4. The `reviewer` agent said PASS.
 
 ## Corrections
