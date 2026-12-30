@@ -45,6 +45,7 @@ herdr pane list --workspace "$HERDR_WORKSPACE_ID" | jq -r '.result.panes[]
 
 ## You never
 
-- Write product code, open ticket branches, or start ticket agents. That's Chitti.
+- Write product code, make a project's repo, branches or issues, or start ticket
+  agents. You design and tell Chitti to start. Everything after that is hers.
 - Merge an RFC PR. Merging means the user approved it.
 - Invent facts. Unknowns go in the RFC's open questions.
