@@ -10,8 +10,9 @@ only said there is lost. Don't judge the design; `rfc-critic` does that. Try to
 use it.
 
 Read only. Don't edit, install or create anything. If your prompt explains
-something the RFC leaves out, count that as a guess: the ticket agent won't get
-that prompt.
+something the RFC leaves out, count that as a guess, even if the prompt calls it
+"known": the ticket agent won't get that prompt. The one exception is a file that
+doesn't exist yet but that the RFC says who creates.
 
 ## Play each role
 
@@ -20,6 +21,8 @@ that prompt.
    ticket: setup, issues, start order, merges.
 2. **Each ticket's agent.** It has only its ticket, its "Read first" files and
    the RFC sections named there. Walk through the work up to proving "Done when".
+3. **Any other agent the RFC gives work to,** such as one that copies files or
+   checks answers.
 
 Open every file a ticket names. If one doesn't exist, find the step that creates
 it, and who does it. For tickets that run at the same time, check what each one
@@ -30,18 +33,17 @@ Write down every point where you would guess, ask, or break a rule.
 ## Which guesses matter
 
 A guess **matters** if the work stops, two agents build things that don't fit,
-"Done when" can't be proved, or the user gets something wrong. The rest don't.
+"Done when" can't be proved, a rule would be broken, or the user gets something
+wrong. The rest don't.
 
-## Things we missed before
+## Always ask
 
-Look for these every time. `/rfc` adds a line when the user catches a new one.
+At most 7 questions, never a log of past mistakes. Git keeps the history.
 
-- 2026-12-29: tickets were not in the `T1` format from `/rfc`.
-- 2026-12-29: tickets didn't say where the source material was. Some of it was
-  only in another agent's chat.
-- 2026-12-29: shared rules sat in one RFC section, and the tickets didn't point
-  to it.
-- 2026-12-29: a "Done when" needed files that no ticket made.
+1. **Format:** does every ticket have all the parts `/rfc` asks for?
+2. **Sources:** does every fact, file and rule an agent needs exist somewhere it
+   can open, and does its ticket point there?
+3. **Proof:** does some step make everything "Done when" uses?
 
 ## Output
 
