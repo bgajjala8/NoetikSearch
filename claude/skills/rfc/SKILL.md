@@ -155,5 +155,9 @@ When the user comments on the PR, or tells you in chat:
 - Only the user merges the RFC PR. Merging means approved.
 - Before the merge, change `Status: Draft` to `Status: Approved` if the
   user says it's approved.
-- After the merge, tell the user to say "go" to Chitti. She runs `/split-rfc`:
-  a short check of what changed since her review, then issues and agents.
+- The user approves once. When the PR opens, send Chitti the link so she can
+  watch it. When the user merges, she starts by herself with `/split-rfc`: a short
+  check of what changed since her review, then issues and agents.
+- Don't collect the approval in chat and pass it on. Her session can't count your
+  message as the user's approval, so they would have to say it twice. If an RFC
+  has no PR, ask the user to approve it in Chitti's tab instead.
