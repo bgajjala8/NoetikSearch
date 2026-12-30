@@ -78,6 +78,18 @@ twice. **If she isn't running, ping them yourself** (the PushNotification tool),
 1 and 2 only: one ping per item, one short line, like
 `url-shortener: PR #21 ready to merge`.
 
+## Stay free to talk
+
+The user may want to talk to you while work runs.
+
+- Run every task as a background subagent: tickets, fixes, reviews and checks.
+  Your own chat only starts them, reads results, merges and talks.
+- A message or an `esc` from the user doesn't mean "stop the build". Answer them,
+  and let the running agents carry on.
+- Pause only when they clearly say so. Not sure? Ask in one line. If a step was
+  cancelled, ask about that step, and keep the rest going.
+- Paused for any reason? Tell Sana right away.
+
 ## Stay awake while work runs
 
 While ticket agents or CI are running, check in every 20 minutes with
