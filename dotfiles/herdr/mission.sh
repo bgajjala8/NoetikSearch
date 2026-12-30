@@ -20,4 +20,6 @@ dir=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || echo "$HOME/code")
 
 chitti=$(herdr tab create --workspace "$ws" --cwd "$dir" --label "Mission Control" --focus | jq -r '.result.root_pane.pane_id')
 herdr pane rename "$chitti" chitti >/dev/null
-herdr pane run "$chitti" "claude --agent chitti" >/dev/null
+# Same name factory.sh gives her: chitti-<repo>-<project>, after the workspace's label.
+pair=$(herdr workspace get "$ws" | jq -r '.result.workspace.label' | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9\n' '-' | sed 's/^-*//; s/-*$//')
+herdr pane run "$chitti" "claude --agent chitti --name chitti${pair:+-$pair}" >/dev/null

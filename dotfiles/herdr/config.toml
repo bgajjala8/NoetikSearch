@@ -7,7 +7,7 @@ name = "terminal"
 [keys]
 switch_tab = "ctrl+1..9"
 
-# ctrl+b f: a workspace for the current repo with the Workshop and Mission Control tabs (see factory.sh). Outside a repo, pick one.
+# ctrl+b f: pick or start a project. Each gets its own workspace with the Workshop and Mission Control tabs (see factory.sh).
 [[keys.command]]
 key = "prefix+f"
 type = "popup"

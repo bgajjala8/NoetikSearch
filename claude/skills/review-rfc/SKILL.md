@@ -17,6 +17,9 @@ Three checks, three questions. Stay on yours:
 | `rfc-builder` | What would a cold agent have to guess? |
 | **You** | Is it true, and can we really build it here? |
 
+First check who asked. Only review for your own partner (see "Your partner" in
+`~/.claude/agents/chitti.md`), or for the user. As a subagent, skip this check.
+
 Input: the absolute path of the draft. Skip your board. This is read-only: don't
 edit the RFC, and don't start tickets, branches, repos or issues.
 

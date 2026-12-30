@@ -44,14 +44,16 @@ install.sh           links everything into place
 6. `ctrl+b i` opens Mission Control: Chitti and its agents. Chitti pings my phone only when I am needed.
 7. When an agent gets something wrong, `/correct` makes sure it never happens again.
 
-In herdr, `ctrl+b f` opens a repo's workspace with two tabs: `ctrl+1` Workshop (Sana + RFCs), `ctrl+2` Mission Control (Chitti).
+In herdr, one project is one workspace with its own pair. `ctrl+b f` picks or starts a project, and opens
+two tabs: `ctrl+1` Workshop (Sana + RFCs), `ctrl+2` Mission Control (Chitti). A repo can have several projects
+open, and each Sana and Chitti only work with each other.
 `ctrl+b i` opens Mission Control, and `ctrl+b d` shows the RFCs.
 
 ## Your lead
 
 `chitti` is the one agent you talk to about running work. It opens with a short board
-(needs you, running, next) and asks one thing at a time. Inside a repo it leads that
-project; in `~/code` it leads all of them.
+(needs you, running, next) and asks one thing at a time. Inside a repo it leads one
+project; in `~/code` it watches all of them.
 
 ```
 claude --agent chitti

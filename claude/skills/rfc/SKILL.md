@@ -12,7 +12,8 @@ sentences, tables and diagrams over paragraphs, the point first.
 
 1. Find the repo. A product → its own repo. The user's workflow or
    factory → `~/code/noetik`.
-2. Pick the number: the next free `docs/rfc-NNN/` (001, 002, ...).
+2. Pick the number: the next free `docs/rfc-NNN/` (001, 002, ...). Another project in
+   this repo may have taken one, so check open RFC PRs and `origin/rfc/*` branches too.
 3. Branch from `main`: `rfc/NNN-<short-name>`.
 4. Ask at most one question at a time, and only what you can't find out.
 
@@ -91,7 +92,8 @@ creates it, and who does it.
 ### Then Chitti reviews it
 
 When both are clean, Chitti checks that it can really be built (`/review-rfc`).
-Use the Chitti in the next tab, so the user can watch and talk to her there.
+Use the Chitti in the next tab, so the user can watch and talk to her there. She is
+your partner: never use a Chitti from another workspace.
 
 1. Find her name. `ListAgents` shows topics, not "chitti", but herdr labels her pane:
    ```
