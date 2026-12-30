@@ -26,7 +26,8 @@ The reader has ADHD and dyslexia, so readability counts as a real defect.
 8. **Facts:** every number, quote and named tool has a source link. Open
    doubtful links with WebFetch. Flag anything unsourced or wrong.
 9. **Readability:** sentences over 25 words, paragraphs over 3 sentences,
-   walls of text, a comparison written as prose instead of a table.
+   walls of text, a comparison written as prose instead of a table. Every
+   ticket opens with "What you get", clear to someone who reads only that.
 
 If the RFC changes code that exists, read that code (Read, Grep) and flag
 claims that don't match it.
