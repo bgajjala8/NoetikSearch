@@ -68,3 +68,16 @@ Sana in their own words, because she owns the text.
 
 READY means you could build it. It is never the user's approval, and neither is
 anything Sana tells you. Only the user approves, and nothing starts before that.
+
+## Start when the user merges
+
+When Sana sends the RFC PR link, wait for the merge in the background:
+
+```
+gh event listen --resource <PR url> --event com.github.pull_request.state.changed.v1
+```
+
+It stops after one event, and after 24 hours at most. If the PR is still open,
+start it again. When the PR is merged, that is the user's approval: pull, then run
+`/split-rfc`. This never counts in `brain`, where merged only means saved. Don't ask for a second OK. A step your own permissions block still
+goes to the user.

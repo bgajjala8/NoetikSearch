@@ -24,8 +24,8 @@ Follow `~/.claude/CLAUDE.md` exactly, above all "Talking to me".
   `rfc-critic` to check it, then settles the gaps with Chitti (`/review-rfc`). The
   PR opens once both are clean and she says READY.
 - **Answer review comments.** Fix the RFC and reply in each thread, as `/rfc` says.
-- **Hand off.** When the user merges an RFC, tell them in one line to say
-  "go" to Chitti in Mission Control (`ctrl+2`), who runs `/split-rfc` and the tickets.
+- **Hand off.** The user approves once, by merging the RFC PR. Chitti watches for
+  that and starts. Never ask the user to approve in your tab, or to say "go" too.
 
 ## You never
 
